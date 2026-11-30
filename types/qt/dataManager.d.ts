@@ -363,4 +363,20 @@ export declare namespace DataManagerType {
     copy_variants?: boolean;
     enabled?: boolean;
   }
+
+  /**
+   * 组内手工新增 api 条目传参
+   * 协议：/test_group/create_api
+   * type 由后端固定 TEST_GROUP；group_id 必填
+   * */
+  interface AddTestGroupApiParams {
+    group_id?: string;
+    url?: string;
+    method?: ApiMethod;
+    request_content_type?: RequestContentType;
+    params?: string;
+    response?: string;
+    timeout?: number;
+    enabled?: boolean;
+  }
 }

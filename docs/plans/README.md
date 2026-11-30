@@ -24,7 +24,7 @@
 | [detail-dialog-json-collapse-changes](v0_1_6/test-group/detail-dialog-json-collapse-changes.md)   | `apps/dataManager/components/DetailDialog`       | 变体响应 JsonInput 折叠容器：默认收起、收起不渲染                           | 已实施 |
 | [detail-items-order-changes](v0_1_6/test-group/detail-items-order-changes.md)                     | `apps/dataManager`                               | 组详情 items 倒序展示 + 生效顺序 tooltip（Qt 侧同批）                       | 已实施 |
 | [detail-items-time-columns-changes](v0_1_6/test-group/detail-items-time-columns-changes.md)       | `apps/dataManager`                               | 组详情 items 表补「创建时间/更新时间」列                                    | 已实施 |
-| [detail-add-api-changes](v0_1_6/test-group/detail-add-api-changes.md)                             | `apps/dataManager` / `types/qt/dataManager.d.ts` | 组详情「新增接口」入口：复用 UserApiEditorDialog + `/test_group/create_api` | 待实施 |
+| [detail-add-api-changes](v0_1_6/test-group/detail-add-api-changes.md)                             | `apps/dataManager` / `types/qt/dataManager.d.ts` | 组详情「新增接口」入口：复用 UserApiEditorDialog + `/test_group/create_api` | 已实施 |
 
 ### dm-shared-hoist/
 

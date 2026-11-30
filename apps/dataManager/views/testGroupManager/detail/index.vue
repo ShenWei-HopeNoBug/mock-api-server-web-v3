@@ -21,7 +21,10 @@
             <QuestionCircleOutlined class="tip-icon" />
           </a-tooltip>
         </div>
-        <a-button class="btn" type="primary" @click="onCopyFromBase">从已有接口拷入</a-button>
+        <div class="header-actions">
+          <a-button class="btn" @click="onAdd">新增接口</a-button>
+          <a-button class="btn" type="primary" @click="onCopyFromBase">从已有接口拷入</a-button>
+        </div>
       </div>
     </a-card>
     <a-card v-dom-resize="onResize" class="content">
@@ -120,13 +123,14 @@ const router = useRouter();
 
 const groupId = String(route.params.id || '');
 
-const { getTestGroupDetail, editMockData, deleteMockData, copyIntoTestGroup } = useDataManagerApi({
-  onReady: () => {
-    nextTick(() => {
-      fetchDetail();
-    });
-  },
-});
+const { getTestGroupDetail, editMockData, deleteMockData, copyIntoTestGroup, addTestGroupApi } =
+  useDataManagerApi({
+    onReady: () => {
+      nextTick(() => {
+        fetchDetail();
+      });
+    },
+  });
 
 /** 编辑弹窗实例 */
 const userApiEditorDialogRef = ref<InstanceType<typeof UserApiEditorDialog> | null>(null);
@@ -190,6 +194,15 @@ const onBack = (): void => {
   router.push({ name: 'testGroupManager' });
 };
 
+/** 新增接口按钮点击：弹窗新增模式，type 展示 TEST_GROUP */
+const onAdd = (): void => {
+  curRow.value = {};
+  userApiEditorDialogRef.value?.show?.({
+    isEdit: false,
+    recordType: 'TEST_GROUP',
+  });
+};
+
 /**
  * 编辑按钮点击。
  * @param record 行数据
@@ -204,20 +217,24 @@ const onEdit = (record: TestGroupManagerType.ItemRecord = {}): void => {
 };
 
 /**
- * 编辑提交：走 /mock_data/update，后端忽略 type/group_id。
+ * 弹窗提交：编辑走 /mock_data/update（后端忽略 type/group_id）；
+ * 新增走 /test_group/create_api（type 由后端固定 TEST_GROUP，group_id 取当前组）。
  * @param payload 提交载荷
  */
 const onUserApiEditorSubmit = (payload: TestGroupManagerType.ItemEditSubmitPayload = {}): void => {
-  const { form = {} } = payload;
+  const { form = {}, isEdit = false } = payload;
   const { id = '' } = curRow.value;
-  if (!id) {
+  if (isEdit && !id) {
     message.error('编辑接口数据失败！');
     return;
   }
   editLoading.value = true;
-  editMockData({ id, ...form })
+  const request: Promise<unknown> = isEdit
+    ? editMockData({ id, ...form })
+    : addTestGroupApi({ ...form, group_id: groupId });
+  request
     .then(() => {
-      message.success('更新接口数据成功');
+      message.success(isEdit ? '更新接口数据成功' : '新增接口数据成功');
       userApiEditorDialogRef.value?.close?.();
       fetchDetail();
     })
@@ -340,6 +357,12 @@ const onCopyFromBaseSubmit = (payload: { ids?: string[]; copy_variants?: boolean
       display: flex;
       align-items: center;
       justify-content: space-between;
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
 
       .title-side {
         display: flex;

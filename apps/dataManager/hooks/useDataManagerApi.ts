@@ -237,6 +237,15 @@ export const useDataManagerApi = (options: UseDataManagerApiOptions = {}) => {
       params,
     );
 
+  /** 手工新增组内 api 条目（type 由后端固定 TEST_GROUP） */
+  const addTestGroupApi = (
+    params: DataManagerType.AddTestGroupApiParams = {},
+  ): Promise<DataManagerType.OperationResult> =>
+    guardedFetch<DataManagerType.OperationResult, DataManagerType.AddTestGroupApiParams>(
+      '/test_group/create_api',
+      params,
+    );
+
   return {
     isReady,
     getMockDataPage,
@@ -262,5 +271,6 @@ export const useDataManagerApi = (options: UseDataManagerApiOptions = {}) => {
     enableTestGroup,
     disableTestGroup,
     copyIntoTestGroup,
+    addTestGroupApi,
   };
 };

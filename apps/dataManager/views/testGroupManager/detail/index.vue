@@ -15,6 +15,7 @@
               <div>
                 组条目仅当 Url / Method / Content-Type / Params 与 base 接口完全一致时才遮蔽该接口
               </div>
+              <div>同条件多条时，序号最小（最新创建）的条目生效</div>
               <div>组内接口数据的增删改需重启 mock 服务后生效</div>
             </template>
             <QuestionCircleOutlined class="tip-icon" />
@@ -32,7 +33,7 @@
           :loading="tableLoading"
           row-key="id"
           :row-class-name="getEnabledRowClass"
-          :scroll="{ x: 1200, y: tableHeight }"
+          :scroll="{ x: 1750, y: tableHeight }"
         >
           <template #bodyCell="{ text, column, record, index }">
             <template v-if="column.key === 'index'">

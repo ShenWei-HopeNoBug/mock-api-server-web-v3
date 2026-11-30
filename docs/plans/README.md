@@ -12,18 +12,19 @@
 
 测试组管理页：dataManager 布局化 + 组管理视图。上游总体方案见 `mock-api-server` 仓 `docs/plans/v0_1_6/test-group/`。
 
-| 文档                                                                                              | 范围                                             | 说明                                                                  | 状态   |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------ | --------------------------------------------------------------------- | ------ |
-| [test-group-web-plan](v0_1_6/test-group/test-group-web-plan.md)                                   | `apps/dataManager` / `types/qt/dataManager.d.ts` | BasicLayout 页签容器 + testGroupManager 视图 + 拷入组双入口           | 已实施 |
-| [group-form-modalform-changes](v0_1_6/test-group/group-form-modalform-changes.md)                 | `apps/dataManager`                               | GroupFormDialog 删除，组表单改用通用 ModalForm                        | 已实施 |
-| [copy-from-base-dialog-changes](v0_1_6/test-group/copy-from-base-dialog-changes.md)               | `apps/dataManager`                               | CopyFromBaseDialog 搜索区 SearchForm 化 + 弹窗限高/放宽               | 已实施 |
-| [copy-dialog-table-columns-changes](v0_1_6/test-group/copy-dialog-table-columns-changes.md)       | `apps/dataManager`                               | CopyFromBaseDialog 表格列与列宽同步 outputManager                     | 已实施 |
-| [copy-dialog-operation-column-changes](v0_1_6/test-group/copy-dialog-operation-column-changes.md) | `apps/dataManager`                               | 拷入弹窗加「查看详情」操作列；DetailDialog 上移共享层                 | 已实施 |
-| [test-group-page-query-web-plan](v0_1_6/test-group/test-group-page-query-web-plan.md)             | `apps/dataManager` / `types/qt/dataManager.d.ts` | 组列表服务端分页 + 筛选浮层 + 页头启用组指示                          | 已实施 |
-| [group-picker-dialog-changes](v0_1_6/test-group/group-picker-dialog-changes.md)                   | `apps/dataManager/components/GroupPickerDialog`  | 拷入组选择弹窗表单化：SearchForm + 表格单选 + `/test_group/page` 分页 | 已实施 |
-| [detail-dialog-json-collapse-changes](v0_1_6/test-group/detail-dialog-json-collapse-changes.md)   | `apps/dataManager/components/DetailDialog`       | 变体响应 JsonInput 折叠容器：默认收起、收起不渲染                     | 已实施 |
-| [detail-items-order-changes](v0_1_6/test-group/detail-items-order-changes.md)                     | `apps/dataManager`                               | 组详情 items 倒序展示 + 生效顺序 tooltip（Qt 侧同批）                 | 已实施 |
-| [detail-items-time-columns-changes](v0_1_6/test-group/detail-items-time-columns-changes.md)       | `apps/dataManager`                               | 组详情 items 表补「创建时间/更新时间」列                              | 已实施 |
+| 文档                                                                                              | 范围                                             | 说明                                                                        | 状态   |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------ | --------------------------------------------------------------------------- | ------ |
+| [test-group-web-plan](v0_1_6/test-group/test-group-web-plan.md)                                   | `apps/dataManager` / `types/qt/dataManager.d.ts` | BasicLayout 页签容器 + testGroupManager 视图 + 拷入组双入口                 | 已实施 |
+| [group-form-modalform-changes](v0_1_6/test-group/group-form-modalform-changes.md)                 | `apps/dataManager`                               | GroupFormDialog 删除，组表单改用通用 ModalForm                              | 已实施 |
+| [copy-from-base-dialog-changes](v0_1_6/test-group/copy-from-base-dialog-changes.md)               | `apps/dataManager`                               | CopyFromBaseDialog 搜索区 SearchForm 化 + 弹窗限高/放宽                     | 已实施 |
+| [copy-dialog-table-columns-changes](v0_1_6/test-group/copy-dialog-table-columns-changes.md)       | `apps/dataManager`                               | CopyFromBaseDialog 表格列与列宽同步 outputManager                           | 已实施 |
+| [copy-dialog-operation-column-changes](v0_1_6/test-group/copy-dialog-operation-column-changes.md) | `apps/dataManager`                               | 拷入弹窗加「查看详情」操作列；DetailDialog 上移共享层                       | 已实施 |
+| [test-group-page-query-web-plan](v0_1_6/test-group/test-group-page-query-web-plan.md)             | `apps/dataManager` / `types/qt/dataManager.d.ts` | 组列表服务端分页 + 筛选浮层 + 页头启用组指示                                | 已实施 |
+| [group-picker-dialog-changes](v0_1_6/test-group/group-picker-dialog-changes.md)                   | `apps/dataManager/components/GroupPickerDialog`  | 拷入组选择弹窗表单化：SearchForm + 表格单选 + `/test_group/page` 分页       | 已实施 |
+| [detail-dialog-json-collapse-changes](v0_1_6/test-group/detail-dialog-json-collapse-changes.md)   | `apps/dataManager/components/DetailDialog`       | 变体响应 JsonInput 折叠容器：默认收起、收起不渲染                           | 已实施 |
+| [detail-items-order-changes](v0_1_6/test-group/detail-items-order-changes.md)                     | `apps/dataManager`                               | 组详情 items 倒序展示 + 生效顺序 tooltip（Qt 侧同批）                       | 已实施 |
+| [detail-items-time-columns-changes](v0_1_6/test-group/detail-items-time-columns-changes.md)       | `apps/dataManager`                               | 组详情 items 表补「创建时间/更新时间」列                                    | 已实施 |
+| [detail-add-api-changes](v0_1_6/test-group/detail-add-api-changes.md)                             | `apps/dataManager` / `types/qt/dataManager.d.ts` | 组详情「新增接口」入口：复用 UserApiEditorDialog + `/test_group/create_api` | 待实施 |
 
 ### dm-shared-hoist/
 

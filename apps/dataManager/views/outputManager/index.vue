@@ -57,6 +57,14 @@
               <template v-else>-</template>
             </template>
 
+            <template v-else-if="column.key === 'capture_session_id'">
+              <template v-if="text">
+                <span class="url-text">{{ text }}</span>
+                <CopyIcon :text="text" :tooltip="true" />
+              </template>
+              <template v-else>-</template>
+            </template>
+
             <template v-else-if="column.key === 'params'">
               <div class="params">{{ record.params }}</div>
             </template>
@@ -636,7 +644,7 @@ const onCopy = (record: OutputManagerType.RowRecord = {}): void => {
     :deep(.search-form) {
       .form-wrapper {
         scrollbar-gutter: stable;
-        max-height: 168px;
+        max-height: 200px;
         overflow: hidden;
         overflow-y: auto;
       }

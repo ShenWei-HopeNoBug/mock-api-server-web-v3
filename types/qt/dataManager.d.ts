@@ -55,6 +55,8 @@ export declare namespace DataManagerType {
     updated_at?: string;
     /** 所属测试组 ID，仅 type='TEST_GROUP' 的组条目有值 */
     group_id?: string;
+    /** 抓包会话 ID，仅 type='MITMPROXY' 的抓包写入行有值（空串=非抓包/前追踪时代），创建后不可变 */
+    capture_session_id?: string;
   }
 
   /**
@@ -73,6 +75,8 @@ export declare namespace DataManagerType {
     create_start_time?: string;
     create_end_time?: string;
     operator?: string;
+    /** 抓包会话 ID 精确匹配 */
+    capture_session_id?: string;
   }
 
   /**
@@ -141,6 +145,8 @@ export declare namespace DataManagerType {
     create_start_time?: string;
     create_end_time?: string;
     operator?: string;
+    /** 抓包会话 ID 精确匹配 */
+    capture_session_id?: string;
   }
 
   /**

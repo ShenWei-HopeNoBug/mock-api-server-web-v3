@@ -76,6 +76,11 @@ const searchFormColumns: FormType.FormItemOptions[] = [
     inputType: 'input',
   },
   {
+    label: '抓包会话',
+    key: 'capture_session_id',
+    inputType: 'input',
+  },
+  {
     label: '创建时间',
     key: 'create_time_range',
     inputType: 'rangePicker',
@@ -122,6 +127,12 @@ const tableColumns: OutputManagerType.TableColumn[] = [
     dataIndex: 'type',
     key: 'type',
     width: 120,
+  },
+  {
+    title: '抓包会话',
+    dataIndex: 'capture_session_id',
+    key: 'capture_session_id',
+    width: 220,
   },
   {
     title: '请求Url',

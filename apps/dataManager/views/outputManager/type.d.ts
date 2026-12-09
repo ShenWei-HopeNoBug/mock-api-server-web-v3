@@ -11,6 +11,7 @@ export declare namespace OutputManagerType {
     create_start_time?: string;
     create_end_time?: string;
     operator?: string;
+    capture_session_id?: string;
   }
 
   type RowRecord = DataManagerType.ApiData;

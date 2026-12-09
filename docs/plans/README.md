@@ -38,9 +38,10 @@ dataManager 跨视图共享模块上移：弹窗 + API hook 归拢应用顶层�
 
 dataManager 子应用功能演进。
 
-| 文档                                                                    | 范围                                         | 说明                                                            | 状态   |
-| ----------------------------------------------------------------------- | -------------------------------------------- | --------------------------------------------------------------- | ------ |
-| [enabled-row-state-plan](v0_1_6/data-manager/enabled-row-state-plan.md) | `apps/dataManager` 启用态表格 + `src/styles` | 启用/禁用行底色：`rowClassName` + 全局 `$qt-*` 低透明状态色规则 | 已实施 |
+| 文档                                                                              | 范围                                             | 说明                                                                       | 状态   |
+| --------------------------------------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------- | ------ |
+| [enabled-row-state-plan](v0_1_6/data-manager/enabled-row-state-plan.md)           | `apps/dataManager` 启用态表格 + `src/styles`     | 启用/禁用行底色：`rowClassName` + 全局 `$qt-*` 低透明状态色规则            | 已实施 |
+| [capture-session-column-plan](v0_1_6/data-manager/capture-session-column-plan.md) | `apps/dataManager` / `types/qt/dataManager.d.ts` | outputManager 表格「抓包会话」列展示 + 按会话筛选（Qt 侧同批两行桥接映射） | 已实施 |
 
 ## v0_1_5/
 

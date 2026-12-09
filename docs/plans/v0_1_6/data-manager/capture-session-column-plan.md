@@ -6,7 +6,7 @@
 
 ## 1. 背景
 
-抓包录制已落 `capture_session_id` 溯源列（`capture-YYYYMMDD-HHMMSS-xxxx` 形态），DB 查询与 `/mock_data/list` 响应已透传该字段，但 dataManager 表格不可见、不可筛——「哪些行是同一次抓包来的」在 UI 上仍不可读，主方案预埋的「按会话清理」能力也未兑现。
+抓包录制已落 `capture_session_id` 溯源列（`capture-YYYYMMDD-HHMMSS-xxxxxxxx` 形态），DB 查询与 `/mock_data/list` 响应已透传该字段，但 dataManager 表格不可见、不可筛——「哪些行是同一次抓包来的」在 UI 上仍不可读，主方案预埋的「按会话清理」能力也未兑现。
 
 ## 2. 目标
 

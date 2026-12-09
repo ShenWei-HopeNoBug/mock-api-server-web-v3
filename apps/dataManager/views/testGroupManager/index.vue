@@ -56,6 +56,14 @@
               {{ getRowIndex(index) }}
             </template>
 
+            <template v-else-if="column.key === 'id'">
+              <template v-if="text">
+                <span class="url-text">{{ text }}</span>
+                <CopyIcon :text="text" :tooltip="true" />
+              </template>
+              <template v-else>-</template>
+            </template>
+
             <template v-else-if="column.key === 'name'">
               <span class="group-name">{{ text || '未命名组' }}</span>
             </template>
@@ -136,6 +144,7 @@ import { useRouter } from 'vue-router';
 import { generateUUID } from '@/utils';
 import SearchForm from '@/components/form/SearchForm/index.vue';
 import Spin from '@/components/Spin/index.vue';
+import CopyIcon from '@/components/CopyIcon/index.vue';
 import ModalForm from '@/components/form/ModalForm/index.vue';
 import {
   defaultTableHeight,
@@ -567,6 +576,11 @@ const onManage = (record: TestGroupManagerType.GroupRecord = {}): void => {
 
     .group-name {
       font-weight: 500;
+      word-break: break-all;
+    }
+
+    .url-text {
+      margin-right: 6px;
       word-break: break-all;
     }
 

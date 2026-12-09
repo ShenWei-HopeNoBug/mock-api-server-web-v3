@@ -47,6 +47,12 @@ const groupTableColumns: TestGroupManagerType.TableColumn[] = [
     width: 70,
   },
   {
+    title: 'ID',
+    dataIndex: 'id',
+    key: 'id',
+    width: 220,
+  },
+  {
     title: '组名称',
     dataIndex: 'name',
     key: 'name',
@@ -96,6 +102,12 @@ const itemTableColumns: TestGroupManagerType.TableColumn[] = [
     title: '序号',
     key: 'index',
     width: 70,
+  },
+  {
+    title: 'ID',
+    dataIndex: 'id',
+    key: 'id',
+    width: 220,
   },
   {
     title: '请求Url',

@@ -43,6 +43,14 @@
               {{ index + 1 }}
             </template>
 
+            <template v-else-if="column.key === 'id'">
+              <template v-if="text">
+                <span class="url-text">{{ text }}</span>
+                <CopyIcon :text="text" :tooltip="true" />
+              </template>
+              <template v-else>-</template>
+            </template>
+
             <template v-else-if="column.key === 'url'">
               <template v-if="text">
                 <span class="url-text">{{ text }}</span>

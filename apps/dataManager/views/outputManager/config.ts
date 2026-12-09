@@ -123,6 +123,12 @@ const tableColumns: OutputManagerType.TableColumn[] = [
     width: 70,
   },
   {
+    title: 'ID',
+    dataIndex: 'id',
+    key: 'id',
+    width: 220,
+  },
+  {
     title: '数据来源',
     dataIndex: 'type',
     key: 'type',

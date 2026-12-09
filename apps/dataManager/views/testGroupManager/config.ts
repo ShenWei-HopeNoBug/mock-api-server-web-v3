@@ -22,6 +22,11 @@ const initSearchForm: TestGroupManagerType.SearchForm = {};
 /** 搜索表单项配置 */
 const searchFormColumns: FormType.FormItemOptions[] = [
   {
+    label: 'ID',
+    key: 'id',
+    inputType: 'input',
+  },
+  {
     label: '组名称',
     key: 'name',
     inputType: 'input',

@@ -77,6 +77,8 @@ export declare namespace DataManagerType {
     operator?: string;
     /** 抓包会话 ID 精确匹配 */
     capture_session_id?: string;
+    /** 记录 ID 精确匹配 */
+    id?: string;
   }
 
   /**
@@ -147,6 +149,8 @@ export declare namespace DataManagerType {
     operator?: string;
     /** 抓包会话 ID 精确匹配 */
     capture_session_id?: string;
+    /** 记录 ID 精确匹配 */
+    id?: string;
   }
 
   /**
@@ -296,11 +300,13 @@ export declare namespace DataManagerType {
   /**
    * 获取测试组分页传参
    * 协议：/test_group/page
-   * name 组名称模糊查询；enabled 启用状态精确查询（仅 bool 生效）
+   * id 组 ID 精确匹配；name 组名称模糊查询；enabled 启用状态精确查询（仅 bool 生效）
    * */
   interface GetTestGroupPageParams {
     page_num?: number;
     page_size?: number;
+    /** 组 ID 精确匹配 */
+    id?: string;
     name?: string;
     enabled?: boolean;
   }

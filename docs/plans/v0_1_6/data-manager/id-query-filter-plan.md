@@ -1,6 +1,6 @@
 # dataManager 两主表「按 ID 查询」筛选方案（Web 侧）
 
-> 状态：待实施
+> 状态：已实施
 > 范围：本仓 `apps/dataManager/views/{outputManager,testGroupManager}` + `types/qt/dataManager.d.ts`；上游 `mock-api-server` 仓查询层/桥接映射/协议登记（同批发布，版本对齐无错位顾虑）
 > 上游方案：`mock-api-server` 仓 `docs/plans/v0_1_6/data-manager/data-manager-id-query-plan.md`（协议契约以该文档 §3 为准）
 
@@ -72,9 +72,9 @@ outputManager 与 testGroupManager 组列表均已展示「ID」列并配 CopyIc
 
 ## 9. 实施记录
 
-| 日期 | 步骤 | 结果 | 备注 |
-| ---- | ---- | ---- | ---- |
-| ——   | ——   | ——   | ——   |
+| 日期       | 步骤     | 结果                                                                                                              | 备注                 |
+| ---------- | -------- | ----------------------------------------------------------------------------------------------------------------- | -------------------- |
+| 2026-12-09 | 全量实施 | `dataManager.d.ts` 三 Params +`id`；两视图 config 首位插「ID」input 项 + `type.d.ts` `SearchForm` +`id`，零 vue 改动 | lint:changed 0 error / format:changed 全过 |
 
 ## 10. 方案修正
 

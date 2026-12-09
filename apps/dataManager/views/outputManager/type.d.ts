@@ -2,6 +2,7 @@ import type { DataManagerType } from '#/qt/dataManager';
 
 export declare namespace OutputManagerType {
   interface SearchForm {
+    id?: string;
     type?: DataManagerType.ApiType;
     url?: string;
     method?: DataManagerType.ApiMethod;

@@ -32,6 +32,11 @@ const initSearchForm: OutputManagerType.SearchForm = {
 /** 搜索表单项配置 */
 const searchFormColumns: FormType.FormItemOptions[] = [
   {
+    label: 'ID',
+    key: 'id',
+    inputType: 'input',
+  },
+  {
     label: '数据来源',
     key: 'type',
     inputType: 'select',

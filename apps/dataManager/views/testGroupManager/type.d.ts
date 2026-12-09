@@ -23,6 +23,7 @@ export declare namespace TestGroupManagerType {
 
   /** 组列表搜索表单值 */
   interface SearchForm {
+    id?: string;
     name?: string;
     enabled?: boolean;
   }

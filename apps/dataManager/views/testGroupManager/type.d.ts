@@ -34,10 +34,6 @@ export declare namespace TestGroupManagerType {
     isEdit?: boolean;
   }
 
-  /** 拉取拷入搜索表单（入口 B：组详情拉取，条目默认启用） */
-  interface CopySearchForm {
-    url?: string;
-    method?: DataManagerType.ApiMethod;
-    type?: DataManagerType.ApiType;
-  }
+  /** 拉取拷入搜索表单（/mock_data/list 筛选面剔分页字段；入口 B：组详情拉取，条目默认启用） */
+  type CopySearchForm = Omit<DataManagerType.GetMockDataPageParams, 'page_num' | 'page_size'>;
 }

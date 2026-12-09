@@ -15,13 +15,27 @@
     @cancel="close"
   >
     <div class="container">
-      <div class="search-bar">
-        <SearchForm
-          :columns="searchFormColumns"
-          :form-item-col="8"
-          :loading="listLoading"
-          @submit="onSearchSubmit"
-        />
+      <div class="search-anchor">
+        <div class="collapse-row">
+          <a-button class="btn filter-toggle" @click="searchCollapsed = !searchCollapsed">
+            <FilterOutlined />
+            筛选{{ activeFilterCount > 0 ? ` (${activeFilterCount})` : '' }}
+            <DownOutlined class="toggle-icon" :class="{ 'toggle-icon--up': !searchCollapsed }" />
+          </a-button>
+        </div>
+        <div v-show="!searchCollapsed" class="search-area">
+          <div class="search-options">
+            <a-checkbox v-model:checked="autoCollapseAfterSearch">查询后自动收起</a-checkbox>
+          </div>
+          <SearchForm
+            :columns="mockDataSearchFormColumns"
+            :process-before-submit="processBeforeMockDataSearchSubmit"
+            :form-item-col="searchFormItemColRef"
+            :form-props="mockDataSearchFormProps"
+            :loading="listLoading"
+            @submit="onSearchSubmit"
+          />
+        </div>
       </div>
 
       <div v-dom-resize="onResize" class="content">
@@ -97,14 +111,18 @@
 import { computed, ref } from 'vue';
 import { cloneDeep } from 'lodash-es';
 import { message } from 'ant-design-vue';
-import { QuestionCircleOutlined } from '@ant-design/icons-vue';
+import { DownOutlined, FilterOutlined, QuestionCircleOutlined } from '@ant-design/icons-vue';
 import type { TableRowSelection } from 'ant-design-vue/es/table/interface';
 import SearchForm from '@/components/form/SearchForm/index.vue';
 import CopyIcon from '@/components/CopyIcon/index.vue';
 import DetailDialog from '@apps/dataManager/components/DetailDialog/index.vue';
 import { getEnabledRowClass } from '@/utils';
-import { API_TYPE_ENUM, METHOD_ENUM } from '@apps/dataManager/enum';
-import type { Form as FormType } from '@/components/form/types';
+import {
+  mockDataSearchFormColumns,
+  processBeforeMockDataSearchSubmit,
+  mockDataSearchFormProps,
+} from '@apps/dataManager/config/mockDataSearch';
+import useSearchFormResize from '@/hooks/useSearchFormResize';
 import type { DataManagerType } from '#/qt/dataManager';
 import type { TestGroupManagerType } from '../../../type';
 import { useDataManagerApi } from '@apps/dataManager/hooks/useDataManagerApi';
@@ -123,6 +141,7 @@ const emits = defineEmits<{
 }>();
 
 const { getMockDataPage } = useDataManagerApi();
+const { searchFormItemColRef } = useSearchFormResize();
 
 /** 表格列：与 outputManager tableColumns 展示列同步（剔除其序号/操作列），改列需两边手动同步 */
 const pickerTableColumns: TestGroupManagerType.TableColumn[] = [
@@ -146,13 +165,6 @@ const pickerTableColumns: TestGroupManagerType.TableColumn[] = [
   { title: '操作', key: 'operation', width: 100, fixed: 'right' },
 ];
 
-/** 搜索表单项配置：3 个字段，form-item-col=8 恰好一行 3 列 */
-const searchFormColumns: FormType.FormItemOptions[] = [
-  { label: '请求Url', key: 'url', inputType: 'input' },
-  { label: '请求类型', key: 'method', inputType: 'select', options: METHOD_ENUM },
-  { label: '数据来源', key: 'type', inputType: 'select', options: API_TYPE_ENUM },
-];
-
 /** 详情弹窗实例 */
 const detailDialogRef = ref<InstanceType<typeof DetailDialog> | null>(null);
 
@@ -166,6 +178,14 @@ const pageSize = ref<number>(10);
 const tableHeight = ref<number>(400);
 
 const searchForm = ref<TestGroupManagerType.CopySearchForm>({});
+/** 搜索区折叠态：默认收起，v-show 保留表单状态 */
+const searchCollapsed = ref<boolean>(true);
+/** 查询/重置后是否自动收起筛选浮层：勾选态仅内存级，弹窗重开还原默认 */
+const autoCollapseAfterSearch = ref<boolean>(true);
+/** 已生效筛选项数（提交态），>0 时 toggle 按钮带计数提示 */
+const activeFilterCount = computed((): number => {
+  return Object.values(searchForm.value).filter(v => v != null && v !== '').length;
+});
 const selectedRowKeys = ref<string[]>([]);
 /** 连带复制响应变体：默认勾选 */
 const copyVariants = ref<boolean>(true);
@@ -221,9 +241,11 @@ const getDataSource = (num: number, size: number): void => {
     });
 };
 
-/** 打开弹窗并拉取首屏 */
+/** 打开弹窗并拉取首屏（ref 跨开关存活，折叠态/表单值逐项手动重置） */
 const show = (): void => {
   searchForm.value = {};
+  searchCollapsed.value = true;
+  autoCollapseAfterSearch.value = true;
   selectedRowKeys.value = [];
   copyVariants.value = true;
   visible.value = true;
@@ -238,6 +260,10 @@ const close = (): void => {
 /** 搜索表单提交：记录表单值并重置到第一页 */
 const onSearchSubmit = (form: TestGroupManagerType.CopySearchForm = {}): void => {
   searchForm.value = cloneDeep(form);
+  // SearchForm 的「重置」与「查询」共用 submit 出口，此处一处门控同时覆盖
+  if (autoCollapseAfterSearch.value) {
+    searchCollapsed.value = true; // 提交即收起悬浮层看结果
+  }
   getDataSource(1, pageSize.value);
 };
 
@@ -270,9 +296,58 @@ defineExpose({ show, close });
   flex-direction: column;
   overflow: hidden;
 
-  .search-bar {
-    margin-bottom: 14px;
+  .search-anchor {
+    position: relative; // 筛选浮层锚点
     flex-shrink: 0;
+    margin-bottom: 14px;
+
+    .collapse-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .filter-toggle {
+      .toggle-icon {
+        font-size: 10px;
+        transition: transform 0.2s;
+      }
+
+      .toggle-icon--up {
+        transform: rotate(180deg);
+      }
+    }
+
+    // 悬浮层：出文档流不占高，从锚点下沿展开盖住表格上部（与主表 popover 语义一致）
+    .search-area {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      margin-top: 8px;
+      z-index: 10; // 压 content 表格与 sticky 表头
+      background: $qt-panel-bg;
+      border: 1px solid $qt-border-soft;
+      border-radius: 8px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+      padding: 14px 20px 20px;
+
+      :deep(.search-form) {
+        .form-wrapper {
+          scrollbar-gutter: stable;
+          max-height: 200px;
+          overflow: hidden;
+          overflow-y: auto;
+        }
+      }
+    }
+
+    // 浮层顶部薄选项行：右对齐
+    .search-options {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 14px;
+    }
   }
 
   .content {

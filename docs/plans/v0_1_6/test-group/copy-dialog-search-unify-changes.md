@@ -1,6 +1,6 @@
 # CopyFromBaseDialog 筛选项与展开收起对齐 outputManager
 
-> 状态：待实施
+> 状态：已实施
 > 范围：`apps/dataManager`（新增共享搜索配置 + outputManager re-export + CopyFromBaseDialog 改造 + type.d.ts）；Qt 侧零改动（`GetMockDataPageParams` 已含全部筛选字段，`id` 增量参数随本改造直接受益）
 
 ## 1. 变更动机
@@ -96,7 +96,11 @@
 
 | 日期 | 步骤 | 结果 | 备注 |
 | ---- | ---- | ---- | ---- |
-| ——   | ——   | ——   | ——   |
+| 2026-12-09 | 新建 `apps/dataManager/config/mockDataSearch.ts` 共享搜索配置（11 项含 ID，原值平移不改） | 完成 | 方案 §3.1 项 1 |
+| 2026-12-09 | `outputManager/config.ts` 删本地 4 定义改 re-export 同名透出 | 完成 | `index.vue` 导入零改动，页面行为不变 |
+| 2026-12-09 | `CopyFromBaseDialog/index.vue` 模板/脚本/样式复刻主表折叠浮层（`init-form-values` 不传保持 `{}`） | 完成 | 方案 §3.2；`show()` 内补折叠态手动重置 |
+| 2026-12-09 | `testGroupManager/type.d.ts` `CopySearchForm` 改 `Omit` 别名 | 完成 | 协议字段即筛选面 |
+| 2026-12-09 | `lint:changed` 0 error（4 warning 为平移代码存量 `any`）+ `format:changed` 全过 | 通过 | 手测项待真机验证 |
 
 ## 9. 方案修正
 

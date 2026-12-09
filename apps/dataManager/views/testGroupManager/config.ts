@@ -1,6 +1,11 @@
-import type { Form as FormType } from '@/components/form/types';
-import { ENABLED_ENUM } from '@apps/dataManager/enum';
 import type { TestGroupManagerType } from './type';
+
+// 搜索表单配置单源上移 apps/dataManager/config，re-export 同名透出保 index.vue 导入不变
+export {
+  testGroupSearchFormColumns as searchFormColumns,
+  initTestGroupSearchForm as initSearchForm,
+  testGroupSearchFormProps as searchFormFormProps,
+} from '@apps/dataManager/config/testGroupSearch';
 
 /** 表格默认可视高度（px） */
 const defaultTableHeight = 550;
@@ -14,34 +19,6 @@ const initPagination = {
   currentPage: 1,
   pageSize: 10,
   pageSizes: ['10', '20', '50', '100'],
-};
-
-/** 搜索表单初始值 */
-const initSearchForm: TestGroupManagerType.SearchForm = {};
-
-/** 搜索表单项配置 */
-const searchFormColumns: FormType.FormItemOptions[] = [
-  {
-    label: 'ID',
-    key: 'id',
-    inputType: 'input',
-  },
-  {
-    label: '组名称',
-    key: 'name',
-    inputType: 'input',
-  },
-  {
-    label: '启用状态',
-    key: 'enabled',
-    inputType: 'select',
-    options: ENABLED_ENUM,
-  },
-];
-
-/** 搜索表单布局配置 */
-const searchFormFormProps: Record<string, any> = {
-  labelCol: { style: { width: '80px' } },
 };
 
 /** 组列表表格列配置 */
@@ -175,9 +152,6 @@ export {
   tableHeightOffset,
   tableMinHeight,
   initPagination,
-  initSearchForm,
-  searchFormColumns,
-  searchFormFormProps,
   groupTableColumns,
   itemTableColumns,
 };

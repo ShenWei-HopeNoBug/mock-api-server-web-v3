@@ -2,7 +2,7 @@
   <a-modal
     v-model:open="visible"
     title="拷入测试组"
-    :width="960"
+    :width="'calc(100vw - 48px)'"
     :mask-closable="false"
     :keyboard="false"
     centered
@@ -15,13 +15,26 @@
     @cancel="close"
   >
     <div class="container">
-      <div class="search-bar">
-        <SearchForm
-          :columns="searchFormColumns"
-          :form-item-col="8"
-          :loading="listLoading"
-          @submit="onSearchSubmit"
-        />
+      <div class="search-anchor">
+        <div class="collapse-row">
+          <a-button class="btn filter-toggle" @click="searchCollapsed = !searchCollapsed">
+            <FilterOutlined />
+            筛选{{ activeFilterCount > 0 ? ` (${activeFilterCount})` : '' }}
+            <DownOutlined class="toggle-icon" :class="{ 'toggle-icon--up': !searchCollapsed }" />
+          </a-button>
+        </div>
+        <div v-show="!searchCollapsed" class="search-area">
+          <div class="search-options">
+            <a-checkbox v-model:checked="autoCollapseAfterSearch">查询后自动收起</a-checkbox>
+          </div>
+          <SearchForm
+            :columns="testGroupSearchFormColumns"
+            :form-item-col="searchFormItemColRef"
+            :form-props="testGroupSearchFormProps"
+            :loading="listLoading"
+            @submit="onSearchSubmit"
+          />
+        </div>
       </div>
 
       <div v-dom-resize="onResize" class="content">
@@ -34,11 +47,18 @@
           :row-class-name="getEnabledRowClass"
           :row-selection="rowSelection"
           :pagination="paginationProps"
-          :scroll="{ y: tableHeight }"
+          :scroll="{ x: 980, y: tableHeight }"
           @change="onTableChange"
         >
           <template #bodyCell="{ text, column, record }">
-            <template v-if="column.key === 'name'">
+            <template v-if="column.key === 'id'">
+              <template v-if="text">
+                <span class="url-text">{{ text }}</span>
+                <CopyIcon :text="text" :tooltip="true" />
+              </template>
+              <template v-else>-</template>
+            </template>
+            <template v-else-if="column.key === 'name'">
               <span class="group-name">{{ text || '未命名组' }}</span>
             </template>
             <template v-else-if="column.key === 'enabled'">
@@ -76,12 +96,17 @@
 import { computed, reactive, ref } from 'vue';
 import { cloneDeep } from 'lodash-es';
 import { message } from 'ant-design-vue';
+import { DownOutlined, FilterOutlined } from '@ant-design/icons-vue';
 import type { TableRowSelection } from 'ant-design-vue/es/table/interface';
 import { useRouter } from 'vue-router';
 import SearchForm from '@/components/form/SearchForm/index.vue';
+import CopyIcon from '@/components/CopyIcon/index.vue';
 import { getEnabledRowClass } from '@/utils';
-import { ENABLED_ENUM } from '@apps/dataManager/enum';
-import type { Form as FormType } from '@/components/form/types';
+import {
+  testGroupSearchFormColumns,
+  testGroupSearchFormProps,
+} from '@apps/dataManager/config/testGroupSearch';
+import useSearchFormResize from '@/hooks/useSearchFormResize';
 import type { DataManagerType } from '#/qt/dataManager';
 import type { GroupPickerDialogType } from './type';
 import { useDataManagerApi } from '@apps/dataManager/hooks/useDataManagerApi';
@@ -102,20 +127,16 @@ const emits = defineEmits<{
 const router = useRouter();
 
 const { getTestGroupPage } = useDataManagerApi();
+const { searchFormItemColRef } = useSearchFormResize();
 
 /** 表格列：picker 精简版（辨识 + 选择），与组列表展示列对齐 */
 const pickerTableColumns: { title: string; dataIndex?: string; key: string; width?: number }[] = [
+  { title: 'ID', dataIndex: 'id', key: 'id', width: 220 },
   { title: '组名称', dataIndex: 'name', key: 'name', width: 280 },
   { title: '接口条目数', dataIndex: 'item_count', key: 'item_count', width: 100 },
   { title: '启用状态', dataIndex: 'enabled', key: 'enabled', width: 100 },
   { title: '操作人', dataIndex: 'operator', key: 'operator', width: 100 },
   { title: '更新时间', dataIndex: 'updated_at', key: 'updated_at', width: 180 },
-];
-
-/** 搜索表单项配置：2 个字段，form-item-col=8 一行放下 */
-const searchFormColumns: FormType.FormItemOptions[] = [
-  { label: '组名称', key: 'name', inputType: 'input' },
-  { label: '启用状态', key: 'enabled', inputType: 'select', options: ENABLED_ENUM },
 ];
 
 const visible = ref<boolean>(false);
@@ -132,6 +153,14 @@ const pagination = reactive({
 const tableHeight = ref<number>(400);
 
 const searchForm = ref<GroupPickerDialogType.SearchForm>({});
+/** 搜索区折叠态：默认收起，v-show 保留表单状态 */
+const searchCollapsed = ref<boolean>(true);
+/** 查询/重置后是否自动收起筛选浮层：勾选态仅内存级，弹窗重开还原默认 */
+const autoCollapseAfterSearch = ref<boolean>(true);
+/** 已生效筛选项数（提交态），>0 时 toggle 按钮带计数提示 */
+const activeFilterCount = computed((): number => {
+  return Object.values(searchForm.value).filter(v => v != null && v !== '').length;
+});
 /** 已选行整行数据：targetEnabled 提示依赖其 enabled，翻页后 tableData 换页查不到该行 */
 const selectedRow = ref<DataManagerType.TestGroupSummary | null>(null);
 /** 连带复制响应变体：默认勾选 */
@@ -189,9 +218,11 @@ const getDataSource = (num: number, size: number): void => {
     });
 };
 
-/** 打开弹窗并重置状态拉取首屏 */
+/** 打开弹窗并重置状态拉取首屏（ref 跨开关存活，折叠态/表单值逐项手动重置） */
 const show = (): void => {
   searchForm.value = {};
+  searchCollapsed.value = true;
+  autoCollapseAfterSearch.value = true;
   selectedRow.value = null;
   copyVariants.value = true;
   visible.value = true;
@@ -206,6 +237,10 @@ const close = (): void => {
 /** 搜索表单提交：记录表单值并重置到第一页 */
 const onSearchSubmit = (form: GroupPickerDialogType.SearchForm = {}): void => {
   searchForm.value = cloneDeep(form);
+  // SearchForm 的「重置」与「查询」共用 submit 出口，此处一处门控同时覆盖
+  if (autoCollapseAfterSearch.value) {
+    searchCollapsed.value = true; // 提交即收起悬浮层看结果
+  }
   getDataSource(1, pagination.pageSize);
 };
 
@@ -242,9 +277,58 @@ defineExpose({ show, close });
   flex-direction: column;
   overflow: hidden;
 
-  .search-bar {
-    margin-bottom: 14px;
+  .search-anchor {
+    position: relative; // 筛选浮层锚点
     flex-shrink: 0;
+    margin-bottom: 14px;
+
+    .collapse-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .filter-toggle {
+      .toggle-icon {
+        font-size: 10px;
+        transition: transform 0.2s;
+      }
+
+      .toggle-icon--up {
+        transform: rotate(180deg);
+      }
+    }
+
+    // 悬浮层：出文档流不占高，从锚点下沿展开盖住表格上部（与主表 popover 语义一致）
+    .search-area {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      margin-top: 8px;
+      z-index: 10; // 压 content 表格与 sticky 表头
+      background: $qt-panel-bg;
+      border: 1px solid $qt-border-soft;
+      border-radius: 8px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+      padding: 14px 20px 20px;
+
+      :deep(.search-form) {
+        .form-wrapper {
+          scrollbar-gutter: stable;
+          max-height: 200px;
+          overflow: hidden;
+          overflow-y: auto;
+        }
+      }
+    }
+
+    // 浮层顶部薄选项行：右对齐
+    .search-options {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 14px;
+    }
   }
 
   .content {
@@ -260,6 +344,16 @@ defineExpose({ show, close });
     .group-name {
       font-weight: 500;
       word-break: break-all;
+    }
+
+    // ID 单元格：文本内联折行、图标跟末行结尾，margin 留出与图标的间距
+    .url-text {
+      margin-right: 8px;
+      word-break: break-all;
+    }
+
+    :deep(.copy-icon) {
+      vertical-align: -1px; // 图标对齐文本基线略下沉，跟末行字符视觉对齐
     }
 
     .empty-link {

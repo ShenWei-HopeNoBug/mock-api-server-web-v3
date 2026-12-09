@@ -34,7 +34,7 @@
           :row-class-name="getEnabledRowClass"
           :row-selection="rowSelection"
           :pagination="paginationProps"
-          :scroll="{ x: 1770, y: tableHeight }"
+          :scroll="{ x: 2210, y: tableHeight }"
           @change="onTableChange"
         >
           <template #bodyCell="{ text, column, record }">
@@ -45,6 +45,20 @@
               <a-tag :color="record.enabled ? 'green' : 'red'">
                 {{ record.enabled ? '启用' : '禁用' }}
               </a-tag>
+            </template>
+            <template v-else-if="column.key === 'id'">
+              <template v-if="text">
+                <span class="url-text">{{ text }}</span>
+                <CopyIcon :text="text" :tooltip="true" />
+              </template>
+              <template v-else>-</template>
+            </template>
+            <template v-else-if="column.key === 'capture_session_id'">
+              <template v-if="text">
+                <span class="url-text">{{ text }}</span>
+                <CopyIcon :text="text" :tooltip="true" />
+              </template>
+              <template v-else>-</template>
             </template>
             <template v-else-if="column.key === 'url'">
               <template v-if="text">
@@ -112,7 +126,9 @@ const { getMockDataPage } = useDataManagerApi();
 
 /** 表格列：与 outputManager tableColumns 展示列同步（剔除其序号/操作列），改列需两边手动同步 */
 const pickerTableColumns: TestGroupManagerType.TableColumn[] = [
+  { title: 'ID', dataIndex: 'id', key: 'id', width: 220 },
   { title: '数据来源', dataIndex: 'type', key: 'type', width: 120 },
+  { title: '抓包会话', dataIndex: 'capture_session_id', key: 'capture_session_id', width: 220 },
   { title: '请求Url', dataIndex: 'url', key: 'url', width: 260 },
   { title: '请求类型', dataIndex: 'method', key: 'method', width: 100 },
   {

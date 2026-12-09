@@ -43,6 +43,7 @@ dataManager 子应用功能演进。
 | [enabled-row-state-plan](v0_1_6/data-manager/enabled-row-state-plan.md)           | `apps/dataManager` 启用态表格 + `src/styles`     | 启用/禁用行底色：`rowClassName` + 全局 `$qt-*` 低透明状态色规则                    | 已实施 |
 | [capture-session-column-plan](v0_1_6/data-manager/capture-session-column-plan.md) | `apps/dataManager` / `types/qt/dataManager.d.ts` | outputManager 表格「抓包会话」列展示 + 按会话筛选（Qt 侧同批两行桥接映射）         | 已实施 |
 | [id-column-display-changes](v0_1_6/data-manager/id-column-display-changes.md)     | `apps/dataManager` 三表                          | outputManager / testGroupManager 组列表 / 组详情接口表统一加「ID」列（含一键复制） | 已实施 |
+| [id-query-filter-plan](v0_1_6/data-manager/id-query-filter-plan.md)               | `apps/dataManager` / `types/qt/dataManager.d.ts` | outputManager / testGroupManager 搜索表单新增「ID」精确匹配筛选（Qt 侧同批扩协议字段） | 待实施 |
 
 ## v0_1_5/
 

@@ -548,7 +548,7 @@ const onManage = (record: TestGroupManagerType.GroupRecord = {}): void => {
       border: 1px solid $qt-border-soft;
       border-radius: 8px;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-      padding: 14px 20px;
+      padding: 14px 20px 20px; // 底距与侧距一致，末元素 search-bar 之后补足呼吸
     }
 
     // 浮层顶部薄选项行：与 tool-bar 按钮列同侧右对齐

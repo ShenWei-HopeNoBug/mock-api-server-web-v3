@@ -82,6 +82,8 @@
                 <a-button type="link" @click="onRename(record)">重命名</a-button>
                 <a-popconfirm
                   title="确认删除？组内全部接口条目与变体将一并删除"
+                  placement="topRight"
+                  :overlay-style="{ maxWidth: '280px' }"
                   @confirm="onDelete(record)"
                 >
                   <a-button danger type="link">删除</a-button>

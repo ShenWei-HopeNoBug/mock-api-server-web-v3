@@ -39,11 +39,7 @@
         >
           <template #bodyCell="{ text, column, record }">
             <template v-if="column.key === 'enabled'">
-              <a-switch
-                :checked="Boolean(record.enabled)"
-                :loading="record.code === togglingCode"
-                @change="onToggleEnabled(record)"
-              />
+              {{ record.enabled ? '启用' : '禁用' }}
             </template>
 
             <template v-else-if="column.key === 'code'">
@@ -81,6 +77,13 @@
 
             <template v-else-if="column.key === 'operation'">
               <div class="operation">
+                <a-popconfirm
+                  :title="record.enabled ? '确认禁用？' : '确认启用？'"
+                  placement="topRight"
+                  @confirm="onToggleEnabled(record)"
+                >
+                  <a-button type="link">{{ record.enabled ? '禁用' : '启用' }}</a-button>
+                </a-popconfirm>
                 <a-button type="link" @click="onEdit(record)">编辑</a-button>
                 <a-button
                   type="link"
@@ -194,8 +197,6 @@ const tableHeight = ref<number>(defaultTableHeight);
 const pagination = reactive(cloneDeep(initPagination));
 /** sink 表单提交态 */
 const formLoading = ref<boolean>(false);
-/** 正在切换启用态的 sink code（switch 行级 loading） */
-const togglingCode = ref<string>('');
 /** 正在执行探测的 sink code（行级 loading） */
 const probingCode = ref<string>('');
 
@@ -316,7 +317,6 @@ const sinkToForm = (record: CaptureSinkManager.SinkRecord): CaptureSinkManager.S
   return {
     code: record.code,
     type: record.type || 'devin_cli',
-    enabled: record.enabled !== false,
     session_id: record.session_id ?? '',
     workdir: record.workdir ?? '',
     devin_path: record.devin_path ?? '',
@@ -379,8 +379,7 @@ const onFormSubmit = (payload: CaptureSinkManager.SubmitPayload = {}): void => {
 };
 
 /**
- * 启用开关切换：本地改字段后整行 upsert（DAO 无单字段接口）。
- * 行形态拆 {code, config} 提交。
+ * 启用启停：popconfirm 确认后整行 upsert（DAO 无单字段接口；config 显式携带 enabled）。
  * @param record 行数据
  */
 const onToggleEnabled = (record: CaptureSinkManager.SinkRecord = {}): void => {
@@ -388,7 +387,6 @@ const onToggleEnabled = (record: CaptureSinkManager.SinkRecord = {}): void => {
   if (!code) {
     return;
   }
-  togglingCode.value = code;
   upsertSink({
     code,
     config: {
@@ -400,14 +398,10 @@ const onToggleEnabled = (record: CaptureSinkManager.SinkRecord = {}): void => {
       retry_seconds: record.retry_seconds,
       queue_cap: record.queue_cap,
     },
-  })
-    .then(() => {
-      message.success('已保存，重启抓包后生效');
-      fetchData(false);
-    })
-    .finally(() => {
-      togglingCode.value = '';
-    });
+  }).then(() => {
+    message.success('已保存，重启抓包后生效');
+    fetchData(false);
+  });
 };
 
 /** 探测来源文案 */

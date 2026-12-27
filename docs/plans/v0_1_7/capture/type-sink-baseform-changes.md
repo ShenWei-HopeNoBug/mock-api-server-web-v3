@@ -2,7 +2,7 @@
 
 > 前置方案：[capture-config-web-plan](capture-config-web-plan.md)（`/capture` 路由组三 tab）；同款迁移见 [rule-form-baseform-changes](rule-form-baseform-changes.md)、[test-match-baseform-changes](test-match-baseform-changes.md)
 > 上游契约：`mock-api-server` 仓 `lib/db/capture_db.py`（本方案含 Qt 侧 `upsert_sink`/`upsert_event_type` enabled 缺省语义变更 + 桥处理器透传修正，须同批发布）
-> 状态：待实施（方案已定）
+> 状态：已实施（2026-12-27，双仓工作区，待提交）
 > 范围定位：web 仓 `apps/configEdit/views/captureEventType/` + `apps/configEdit/views/captureSink/`；Qt 仓 `lib/db/capture_db.py` / `qt_win/capture_config_edit_dialog.py` / `tests`
 
 ## 1. 目标与决策汇总
@@ -137,9 +137,12 @@ ON CONFLICT(code) DO UPDATE SET
 
 ## 10. 实施记录
 
-| 日期       | commit | 内容               |
-| ---------- | ------ | ------------------ |
-| 2026-12-27 | —      | 方案落档（未实施） |
+| 日期       | commit             | 内容                                                                                                                                                                                                                                       |
+| ---------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-12-27 | —                  | 方案落档（未实施）                                                                                                                                                                                                                         |
+| 2026-12-27 | （工作区，待提交） | `refactor(catch)`：`upsert_sink`/`upsert_event_type` enabled COALESCE 缺省语义 + `_handle_event_type_upsert` 透传修正；`_sink`/`_etype` 夹具补 enabled + 缺省用例 ×6；db-plan §16-5 方案修正同批                                           |
+| 2026-12-27 | （工作区，待提交） | `refactor(configEdit)`：TypeFormModal/SinkFormModal 迁 BaseForm（各 `useFormColumns.ts`；sink 2×`#input`+2×`#after` 插槽、enabled 出表单）；sink 表格 enabled 列纯文本 + 操作列 popconfirm 启停（列宽 180→230）；dirty check/useModal 全撤 |
+| 2026-12-27 | 验证               | Qt pytest 全量 EXIT=0、ruff 归零；web eslint 0 error / prettier clean / `npm run build` ✓；实机手测项见 §9                                                                                                                                 |
 
 ## 11. 方案修正
 

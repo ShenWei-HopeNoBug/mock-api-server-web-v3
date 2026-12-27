@@ -19,11 +19,10 @@ export declare namespace CaptureSinkManager {
     enabled?: boolean;
   }
 
-  /** sink 表单弹窗值（提交时装配为 {code, config}） */
+  /** sink 表单弹窗值（提交时装配为 {code, config}；enabled 出表单走操作列启停） */
   interface SinkForm {
     code?: string;
     type?: string;
-    enabled?: boolean;
     session_id?: string;
     workdir?: string;
     devin_path?: string;

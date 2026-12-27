@@ -211,3 +211,7 @@ bridge hook 照 `useDownloadProxyBridge` 骨架（`register` 监听 → init/des
 ### 2026-12-27 —— `Modal.useModal()` 替代静态调用
 
 - 修正点：dirty check/探测结果的 `Modal.confirm/info/warning` 全部走 `Modal.useModal()` + `<contextHolder />`——antd 4.x 静态方法不消费 `ConfigProvider` 上下文，按钮文案会变英文（`ModalForm` 源码注释同款约定）。
+
+### 2026-12-27 —— 规则标识 `id` → `code` 更名（§2 契约表 + §4/§5 captureRule 全部 `id` 口径）
+
+- 修正点：上游 `capture_rule.id` 更名为 `code`（破坏性桥契约变更，同批发布）——`CaptureRule.code`/`GetRulePageParams.code`/`DeleteRuleParams.code`，表格列 `ID`→`Code`，表单 label「规则 ID」→「规则 Code」，搜索 `id`→`code`，`row-key`/bodyCell/`togglingCode`/`ruleToForm`/`onCopy`/判重 `item.code`/`onDelete` 同步；`test_match` 返回 `matched` 语义即 code 清单。详见 Qt 仓 [capture-rule-code-rename-plan]。

@@ -181,8 +181,33 @@ bridge hook 照 `useDownloadProxyBridge` 骨架（`register` 监听 → init/des
 
 ## 10. 实施记录
 
-（待回填）
+> 增量追加，不改正文。
+
+### 2026-12-27 实施落地（commit `3dc96e2`，21 文件 +3965）
+
+- `types/qt/captureConfig.d.ts`：`CaptureConfigType` 命名空间——三实体行类型 + `PageResult<T>` + 全部请求/返回契约；
+- `apps/configEdit/enum/index.ts`：`ENABLED_ENUM`/`METHOD_ENUM`/`SINK_TYPE_ENUM` 本地枚举（不跨 app 引 dataManager）；
+- `apps/configEdit/hooks/useCaptureConfigBridge.ts`：`useDownloadProxyBridge` 同骨架（channel `captureConfig`）；无 `closeDialog`——Qt 侧未注册事件 handler；
+- `layouts/CaptureLayout` + `staticRoute.ts`：`/capture` 二级路由组（`rule`/`eventType`/`sink` 三 children，菜单由 `meta.title` 生成），`downloadProxy` 原位不动；
+- `views/captureEventType`：表格（code/name/desc/ref_count/更新时间）+ `TypeFormModal`；`ref_count>0` 删除禁用+tooltip；
+- `views/captureRule`：enabled inline switch 整行 upsert、method/status tag 列、event_type 词表 tooltip、sinks 三色 tag（缺失红/停用灰/正常）、`RuleFormModal` 三段分组（基本信息/trigger/event/dispatch）+ 复制预填 + `TestMatchModal`；
+- `views/captureSink`：enabled switch、长值 truncate+tooltip、行内「探测」（`probe_devin` 展示 path/source）、`ref_count>0` 删除警告文案、`SinkFormModal`（pick_directory/pick_file `*.exe` 回填）；
+- 验证：`eslint` 0 error（29 warning 与既有代码同级）+ `prettier --check` 干净 + `vite build` 通过；Qt 弹窗 + webview 实机联调 smoke 待人工执行。
 
 ## 11. 方案修正
 
-（待回填）
+### 2026-12-27 —— `event.type_description` 随行表述作废（§2 契约表 `/capture_rule/list` 行）
+
+- 修正点：上游已改 `description` 单一来源（规则级备注，不回落词表释义），规则行不含 `type_description`；词表释义 tooltip 由前端经 `/capture_event_type/list` 候选 join 取得。
+
+### 2026-12-27 —— 判重强化（§4 各 tab「本地判重」表述）
+
+- 修正点：新建态判重由「查当前页 tableData」改为提交前 `code/id` 模糊查询（`page_size=50`）+ 精确匹配——当前页外的同标识记录也要拦住，防 upsert 语义静默覆盖既有行；仍纯前端语义（不新增后端判重接口）。
+
+### 2026-12-27 —— 表单 Modal 载体（§5「Modal-based forms」/§6 文件组织）
+
+- 修正点：三表单统一为自定义 `a-modal`+`a-form` 组件（`TypeFormModal`/`RuleFormModal`/`SinkFormModal`），未复用 `ModalForm`/`BaseForm`——「统一 dirty check 关闭确认」需直接比对 `formState` 快照，`ModalForm` 不暴露内部态无法实现；对外统一 `show({isEdit, formData})` + `submit` emit 契约。
+
+### 2026-12-27 —— `Modal.useModal()` 替代静态调用
+
+- 修正点：dirty check/探测结果的 `Modal.confirm/info/warning` 全部走 `Modal.useModal()` + `<contextHolder />`——antd 4.x 静态方法不消费 `ConfigProvider` 上下文，按钮文案会变英文（`ModalForm` 源码注释同款约定）。

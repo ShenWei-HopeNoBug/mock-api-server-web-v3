@@ -10,30 +10,16 @@
     @cancel="close"
   >
     <div v-if="visible" class="content">
-      <a-form :model="formState" :label-col="{ style: { width: '100px' } }">
-        <a-form-item label="请求方法" required>
-          <a-select
-            v-model:value="formState.method"
-            :options="methodOptions"
-            placeholder="选择方法"
-          />
-        </a-form-item>
-        <a-form-item label="请求 Url" required>
-          <a-input v-model:value="formState.url" placeholder="如 /api/order/123" allow-clear />
-        </a-form-item>
-        <a-form-item label="响应状态码" required>
-          <a-input-number
-            v-model:value="formState.status_code"
-            :min="100"
-            :max="599"
-            :precision="0"
-            placeholder="如 200"
-            style="width: 200px"
-          />
-        </a-form-item>
-      </a-form>
+      <BaseForm
+        ref="baseFormRef"
+        :columns="formColumns"
+        :init-form-values="initFormValues"
+        :form-item-col="24"
+        :form-props="formProps"
+        @submit="onSearch"
+      />
       <div class="action-row">
-        <a-button type="primary" :loading="searching" @click="onSearch">执行匹配</a-button>
+        <a-button type="primary" :loading="searching" @click="triggerSearch">执行匹配</a-button>
         <span class="hint">按后端真 match_capture_rule 语义评估全部规则</span>
       </div>
 
@@ -61,10 +47,11 @@
 
 <script lang="ts" setup name="TestMatchModal">
 import { ref } from 'vue';
-import { message } from 'ant-design-vue';
+import BaseForm from '@/components/form/BaseForm/index.vue';
 import { METHOD_ENUM } from '@apps/configEdit/enum';
 import CopyIcon from '@/components/CopyIcon/index.vue';
 import type { CaptureConfigType } from '#/qt/captureConfig';
+import type { Form as FormType, CommonObject } from '@/components/form/types';
 
 interface Props {
   /** 试匹配请求方法（父视图注入，走桥） */
@@ -81,17 +68,59 @@ const visible = ref<boolean>(false);
 const searching = ref<boolean>(false);
 const searched = ref<boolean>(false);
 const matchedCodes = ref<string[]>([]);
+const baseFormRef = ref<InstanceType<typeof BaseForm> | null>(null);
 
-const methodOptions = METHOD_ENUM.map(item => ({ label: item.label, value: item.value }));
+/** 表单初始态（BaseForm 于挂载前读入；url 留空由用户填） */
+const initFormValues = ref<CommonObject>({ method: 'GET', status_code: 200 });
 
-const formState = ref<{
-  method?: string;
-  url?: string;
-  status_code?: number;
-}>({ method: 'GET', status_code: 200 });
+const formProps = {
+  labelCol: { style: { width: '100px' } },
+};
+
+/** 表单列配置：三字段纯静态；method/url 必填、status_code 必填且 100-599 整数 */
+const formColumns: FormType.FormItemOptions[] = [
+  {
+    required: true,
+    label: '请求方法',
+    key: 'method',
+    inputType: 'select',
+    options: METHOD_ENUM,
+    inputProps: {
+      allowClear: false,
+      placeholder: '选择方法',
+    },
+  },
+  {
+    required: true,
+    label: '请求 Url',
+    key: 'url',
+    inputType: 'input',
+    inputProps: {
+      placeholder: '如 /api/order/123',
+    },
+  },
+  {
+    // required:false 时 BaseForm 忽略 rules → required + 完整 rules 覆盖（内置必填文案需显式回写）
+    required: true,
+    label: '响应状态码',
+    key: 'status_code',
+    inputType: 'inputNumber',
+    rules: [
+      { required: true, message: '请输入响应状态码' },
+      { type: 'integer', min: 100, max: 599, message: '状态码须为 100-599 整数' },
+    ],
+    inputProps: {
+      min: 100,
+      max: 599,
+      precision: 0,
+      placeholder: '如 200',
+      style: { width: '200px' },
+    },
+  },
+];
 
 const show = (): void => {
-  formState.value = { method: 'GET', status_code: 200 };
+  initFormValues.value = { method: 'GET', status_code: 200 };
   matchedCodes.value = [];
   searched.value = false;
   visible.value = true;
@@ -101,20 +130,16 @@ const close = (): void => {
   visible.value = false;
 };
 
-/** 执行匹配：入参校验后走桥请求，结果列示命中规则 code */
-const onSearch = (): void => {
-  const { method, url, status_code } = formState.value;
-  if (!method || !url) {
-    message.error('请填写请求方法与 Url');
-    return;
-  }
-  if (!Number.isInteger(status_code) || status_code < 100 || status_code > 599) {
-    message.error('状态码须为 100-599 整数');
-    return;
-  }
+/** 执行匹配入口：BaseForm 校验通过后 emit submit → onSearch */
+const triggerSearch = (): void => {
+  baseFormRef.value?.submit?.();
+};
+
+/** 执行匹配：走桥请求，结果列示命中规则 code（错误提示由桥层统一处理） */
+const onSearch = (form: CommonObject = {}): void => {
   searching.value = true;
   props
-    .testMatch?.({ method, url, status_code })
+    .testMatch?.({ method: form.method, url: form.url, status_code: form.status_code })
     .then(res => {
       matchedCodes.value = Array.isArray(res?.matched) ? res.matched : [];
       searched.value = true;

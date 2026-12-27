@@ -1,20 +1,17 @@
-import { computed } from 'vue';
+import { computed, ref, watch } from 'vue';
 import type { Ref } from 'vue';
 import type { CaptureConfigType } from '#/qt/captureConfig';
 import type { CaptureRuleManager } from '../../type';
 import type { Form as FormType } from '@/components/form/types';
 import { METHOD_ENUM } from '@apps/configEdit/enum';
 import { RESPONSE_STATUS_OPTIONS } from '../../config';
+import { useCaptureRuleApi } from '../../hooks/useCaptureRuleApi';
 
 interface Ctx {
   /** 编辑态：code 只读 */
   isEdit: Ref<boolean>;
   /** 打开时的表单初始快照（pinned 保底只认初始已选值） */
   initFormValues: Ref<CaptureRuleManager.RuleForm>;
-  /** 词表候选（含停用项） */
-  eventTypes: Ref<CaptureConfigType.CaptureEventType[]>;
-  /** sink 候选（含停用项） */
-  sinks: Ref<CaptureConfigType.AgentSinkRow[]>;
 }
 
 /**
@@ -61,7 +58,28 @@ const statusValidator = (_rule: unknown, value: string[] = []): Promise<void> =>
  * BaseForm select 默认带 showSearch + label filterOption，optionFilterProp 不再重复配置。
  */
 export const useFormColumns = (ctx: Ctx) => {
-  const { isEdit, initFormValues, eventTypes, sinks } = ctx;
+  const { isEdit, initFormValues } = ctx;
+
+  /** 词表候选（含停用项，弹窗自拉自治不依赖父级备料） */
+  const eventTypes = ref<CaptureConfigType.CaptureEventType[]>([]);
+  /** sink 候选（含停用项） */
+  const sinks = ref<CaptureConfigType.AgentSinkRow[]>([]);
+
+  // 弹窗自带桥实例（与父视图桥并存，action_id 路由互不干扰）
+  const { isReady, getEventTypeOptions, getSinkOptions } = useCaptureRuleApi();
+
+  /** 拉取候选数据源（词表 + sink，互相独立不阻塞表单） */
+  const loadOptions = (): void => {
+    getEventTypeOptions().then(res => {
+      eventTypes.value = Array.isArray(res?.list) ? res.list : [];
+    });
+    getSinkOptions().then(res => {
+      sinks.value = Array.isArray(res?.list) ? res.list : [];
+    });
+  };
+
+  // 桥就绪即拉候选：immediate 覆盖挂载前已注册场景（对齐父页 onReady 首开有数据语义）
+  watch(isReady, ready => ready && loadOptions(), { immediate: true });
 
   /** 事件类型下拉选项（含初始已选保底） */
   const eventTypeOptions = computed(() =>

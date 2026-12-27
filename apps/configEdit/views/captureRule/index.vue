@@ -140,8 +140,6 @@
     <RuleFormModal
       ref="ruleFormModalRef"
       :loading="formLoading"
-      :event-types="eventTypeList"
-      :sinks="sinkList"
       @submit="onFormSubmit"
       @goto-register="onGotoRegister"
     />

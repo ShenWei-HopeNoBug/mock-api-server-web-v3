@@ -48,7 +48,7 @@
 </template>
 
 <script lang="ts" setup name="RuleFormModal">
-import { ref, toRef } from 'vue';
+import { ref } from 'vue';
 import { cloneDeep } from 'lodash-es';
 import { message } from 'ant-design-vue';
 import BaseForm from '@/components/form/BaseForm/index.vue';
@@ -60,16 +60,10 @@ import type { CommonObject } from '@/components/form/types';
 interface Props {
   /** 提交按钮 loading */
   loading?: boolean;
-  /** 词表候选（含停用项，用于已选值保底展示） */
-  eventTypes?: CaptureConfigType.CaptureEventType[];
-  /** sink 候选（含停用项） */
-  sinks?: CaptureConfigType.AgentSinkRow[];
 }
 
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
   loading: false,
-  eventTypes: () => [],
-  sinks: () => [],
 });
 
 const emits = defineEmits<{
@@ -92,8 +86,6 @@ const formProps = {
 const { formColumns } = useFormColumns({
   isEdit,
   initFormValues,
-  eventTypes: toRef(props, 'eventTypes'),
-  sinks: toRef(props, 'sinks'),
 });
 
 /** #after 插槽渲染白名单：仅词表/sink 两项挂注册入口 */

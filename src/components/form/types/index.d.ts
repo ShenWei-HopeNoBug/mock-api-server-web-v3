@@ -28,6 +28,7 @@ export declare namespace Form {
     key: string; // 表单键名
     label: string; // 表单输入框 label
     slot?: boolean; // 是否为插槽模式
+    after?: boolean; // 是否在表单项底部渲染 #after 插槽
     required?: boolean; // 是否必填
     rules?: CommonObject[]; // 完整校验规则（会覆盖内置规则）
     firstRule?: CommonObject; // 第一个校验规则（会和内置规则合并）

@@ -26,11 +26,10 @@ export declare namespace CaptureRuleManager {
     create_end_time?: string;
   }
 
-  /** 规则表单弹窗扁平态（提交时装配为 CaptureRule 三层结构） */
+  /** 规则表单弹窗扁平态（提交时装配为 CaptureRule 三层结构；enabled 出表单走表格启停） */
   interface RuleForm {
     code?: string;
     name?: string;
-    enabled?: boolean;
     /** trigger.method 多选 */
     method?: string[];
     url_pattern?: string;

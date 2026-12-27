@@ -215,3 +215,9 @@ bridge hook 照 `useDownloadProxyBridge` 骨架（`register` 监听 → init/des
 ### 2026-12-27 —— 规则标识 `id` → `code` 更名（§2 契约表 + §4/§5 captureRule 全部 `id` 口径）
 
 - 修正点：上游 `capture_rule.id` 更名为 `code`（破坏性桥契约变更，同批发布）——`CaptureRule.code`/`GetRulePageParams.code`/`DeleteRuleParams.code`，表格列 `ID`→`Code`，表单 label「规则 ID」→「规则 Code」，搜索 `id`→`code`，`row-key`/bodyCell/`togglingCode`/`ruleToForm`/`onCopy`/判重 `item.code`/`onDelete` 同步；`test_match` 返回 `matched` 语义即 code 清单。详见 Qt 仓 [capture-rule-code-rename-plan]。
+
+### 2026-12-27 —— RuleFormModal 迁 BaseForm + enabled 出表单（§5 表单 Modal 载体/§4 captureRule 字段表）
+
+- 修正点：RuleFormModal 由自定义 `a-form` 迁到 `BaseForm` 声明式体系（`useFormColumns`，9 字段纯配置+`after` 插槽）——前文「表单统一自定义 a-form 实现 dirty check」修正条目对 RuleFormModal 作废（dirty check 按新决策整体放弃，TypeFormModal/SinkFormModal 是否对齐另行评估）；新增 BaseForm `after` 插槽承载词表/sink 空态「前往注册」入口；`method` checkbox-group 改 `select mode:'multiple'`；
+- `enabled` 出表单：表格 `enabled` 列 switch→纯文本，启停走操作列 `a-popconfirm` 按钮（outputManager 同款）；`enabled` 语义下沉服务端——提交不携带时 INSERT 默认 `false`（新建默认停用）、UPDATE 保留原值（Qt 侧 `upsert_rule` `COALESCE` 实现）；
+- 详见同目录 [rule-form-baseform-changes](rule-form-baseform-changes.md)。

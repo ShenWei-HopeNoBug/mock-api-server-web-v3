@@ -26,6 +26,9 @@
         <template #input="scoped">
           <slot name="input" v-bind="scoped" />
         </template>
+        <template #after="scoped">
+          <slot name="after" v-bind="scoped" />
+        </template>
       </BaseForm>
     </div>
     <slot name="footer">

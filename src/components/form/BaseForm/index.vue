@@ -23,6 +23,14 @@
               :options="item"
               :columns="columns"
             />
+            <slot
+              v-if="item.after"
+              :key="`after_${item.key}`"
+              name="after"
+              :form="formState"
+              :options="item"
+              :columns="columns"
+            />
           </a-form-item>
         </a-col>
       </a-row>

@@ -96,6 +96,7 @@ export declare namespace CaptureConfigType {
   interface CaptureRule {
     code?: string;
     name?: string;
+    /** 缺省语义：传了采用；没传 → INSERT 默认 false / UPDATE 保留原值（读面恒有值） */
     enabled?: boolean;
     trigger?: RuleTrigger;
     event?: RuleEvent;

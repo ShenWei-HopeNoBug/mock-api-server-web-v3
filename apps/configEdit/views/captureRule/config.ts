@@ -139,7 +139,7 @@ const ruleTableColumns: CaptureRuleManager.TableColumn[] = [
   {
     title: '操作',
     key: 'operation',
-    width: 180,
+    width: 230,
     fixed: 'right',
   },
 ];

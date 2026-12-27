@@ -39,11 +39,7 @@
         >
           <template #bodyCell="{ text, column, record }">
             <template v-if="column.key === 'enabled'">
-              <a-switch
-                :checked="Boolean(record.enabled)"
-                :loading="record.code === togglingCode"
-                @change="onToggleEnabled(record)"
-              />
+              {{ record.enabled ? '启用' : '禁用' }}
             </template>
 
             <template v-else-if="column.key === 'code'">
@@ -103,6 +99,13 @@
 
             <template v-else-if="column.key === 'operation'">
               <div class="operation">
+                <a-popconfirm
+                  :title="record.enabled ? '确认禁用？' : '确认启用？'"
+                  placement="topRight"
+                  @confirm="onToggleEnabled(record)"
+                >
+                  <a-button type="link">{{ record.enabled ? '禁用' : '启用' }}</a-button>
+                </a-popconfirm>
                 <a-button type="link" @click="onEdit(record)">编辑</a-button>
                 <a-button type="link" @click="onCopy(record)">复制</a-button>
                 <a-popconfirm
@@ -263,8 +266,6 @@ const tableHeight = ref<number>(defaultTableHeight);
 const pagination = reactive(cloneDeep(initPagination));
 /** 规则表单提交态 */
 const formLoading = ref<boolean>(false);
-/** 正在切换启用态的规则 code（switch 行级 loading） */
-const togglingCode = ref<string>('');
 
 /** 各操作 loading 状态 */
 const loadingMap = reactive<Record<string, boolean>>({
@@ -336,7 +337,6 @@ const ruleToForm = (record: CaptureRuleManager.RuleRecord): CaptureRuleManager.R
   return {
     code: record.code,
     name: record.name,
-    enabled: record.enabled !== false,
     method: record.trigger?.method ?? [],
     url_pattern: record.trigger?.url_pattern ?? '',
     response_status: statusToTags(record.trigger?.response_status),
@@ -526,7 +526,7 @@ const onFormSubmit = (payload: CaptureRuleManager.SubmitPayload = {}): void => {
 };
 
 /**
- * 启用开关切换：本地改字段后整行 upsert（DAO 无单字段接口）。
+ * 启用/禁用切换：本地改字段后整行 upsert（DAO 无单字段接口；显式传值不受缺省语义影响）。
  * @param record 行数据
  */
 const onToggleEnabled = (record: CaptureRuleManager.RuleRecord = {}): void => {
@@ -534,15 +534,10 @@ const onToggleEnabled = (record: CaptureRuleManager.RuleRecord = {}): void => {
   if (!code) {
     return;
   }
-  togglingCode.value = code;
-  upsertRule({ ...cloneDeep(record), enabled: !record.enabled })
-    .then(() => {
-      message.success('已保存，重启抓包后生效');
-      fetchData(false);
-    })
-    .finally(() => {
-      togglingCode.value = '';
-    });
+  upsertRule({ ...cloneDeep(record), enabled: !record.enabled }).then(() => {
+    message.success('已保存，重启抓包后生效');
+    fetchData(false);
+  });
 };
 
 /**

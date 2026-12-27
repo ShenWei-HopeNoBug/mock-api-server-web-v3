@@ -2,7 +2,7 @@
 
 > 前置方案：[capture-config-web-plan](capture-config-web-plan.md)（`/capture` 路由组三 tab）
 > 上游契约：`mock-api-server` 仓 `docs/plans/v0_1_7/capture/`（本方案含 Qt 侧 `upsert_rule` enabled 缺省语义变更，须同批发布）
-> 状态：待实施
+> 状态：已实施（2026-12-27，Qt `4ac0fab` / web `680e407`）
 > 范围定位：web 仓 `apps/configEdit/views/captureRule/` + `src/components/form/`；Qt 仓 `lib/db/capture_db.py`
 
 ## 1. 目标与决策汇总
@@ -123,8 +123,12 @@ ON CONFLICT(code) DO UPDATE SET
 
 ## 9. 实施记录
 
-（待回填）
+| 日期 | commit | 内容 |
+|---|---|---|
+| 2026-12-27 | Qt `4ac0fab` | `refactor(catch)`：`upsert_rule` enabled `COALESCE(?,0)`+`COALESCE(?,capture_rule.enabled)` 缺省语义；`test_capture_db` +3 case（缺省 INSERT→False / UPDATE→保留 / 显式→采用）；`db-plan` §16-4、`ui-plan` §13 方案修正同 commit 顺带 |
+| 2026-12-27 | web `680e407` | `refactor(configEdit)`：BaseForm `after` 插槽（types/BaseForm/ModalForm 三处 additive）；`useFormColumns.ts` 新增 + `RuleFormModal` 重构（9 字段纯配置、零 `#input` slot、dirty/divider/useModal 全撤）；表格 enabled 列纯文本 + 操作列 popconfirm 启停（操作列宽 180→230）；`type.d.ts`/`captureConfig.d.ts` 同步；web-plan §11 +1 条 |
+| 2026-12-27 | 验证 | Qt pytest 全量 EXIT=0、ruff 归零；web eslint 0 error / prettier clean / `npm run build` ✓；实机手测项见 §8 |
 
 ## 10. 方案修正
 
-（待回填）
+（无——本方案即修正记录本体）

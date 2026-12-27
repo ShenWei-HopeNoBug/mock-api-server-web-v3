@@ -23,8 +23,8 @@ const initSearchForm: CaptureRuleManager.SearchForm = {};
 /** 规则搜索表单项静态配置（event_type/sink_code 下拉为动态数据源，在视图组装） */
 const searchFormColumns: FormType.FormItemOptions[] = [
   {
-    label: '规则 ID',
-    key: 'id',
+    label: '规则 Code',
+    key: 'code',
     inputType: 'input',
   },
   {
@@ -83,9 +83,9 @@ const ruleTableColumns: CaptureRuleManager.TableColumn[] = [
     width: 70,
   },
   {
-    title: 'ID',
-    dataIndex: 'id',
-    key: 'id',
+    title: 'Code',
+    dataIndex: 'code',
+    key: 'code',
     width: 180,
   },
   {

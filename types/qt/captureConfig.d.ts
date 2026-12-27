@@ -94,7 +94,7 @@ export declare namespace CaptureConfigType {
 
   /** 触发规则（capture.db capture_rule 行，list/page 返回形态） */
   interface CaptureRule {
-    id?: string;
+    code?: string;
     name?: string;
     enabled?: boolean;
     trigger?: RuleTrigger;
@@ -107,12 +107,12 @@ export declare namespace CaptureConfigType {
   /**
    * 规则分页传参
    * 协议：/capture_rule/list
-   * （id/name/url 模糊；event_type/sink_code/method/enabled 过滤；create_*_time 区间）
+   * （code/name/url 模糊；event_type/sink_code/method/enabled 过滤；create_*_time 区间）
    * */
   interface GetRulePageParams {
     page_num?: number;
     page_size?: number;
-    id?: string;
+    code?: string;
     name?: string;
     event_type?: string;
     sink_code?: string;
@@ -127,7 +127,7 @@ export declare namespace CaptureConfigType {
 
   /** 协议：/capture_rule/delete */
   interface DeleteRuleParams {
-    id?: string;
+    code?: string;
   }
 
   /** 协议：/capture_rule/test_match（后端真 match_capture_rule 语义） */

@@ -42,12 +42,12 @@
       </a-divider>
       <div class="result-area">
         <template v-if="searched">
-          <template v-if="matchedIds.length">
-            <div class="matched-count">命中 {{ matchedIds.length }} 条规则：</div>
+          <template v-if="matchedCodes.length">
+            <div class="matched-count">命中 {{ matchedCodes.length }} 条规则：</div>
             <div class="matched-list">
-              <div v-for="id in matchedIds" :key="id" class="matched-item">
-                <span class="matched-id">{{ id }}</span>
-                <CopyIcon :text="id" :tooltip="true" />
+              <div v-for="code in matchedCodes" :key="code" class="matched-item">
+                <span class="matched-code">{{ code }}</span>
+                <CopyIcon :text="code" :tooltip="true" />
               </div>
             </div>
           </template>
@@ -80,7 +80,7 @@ const props = withDefaults(defineProps<Props>(), {
 const visible = ref<boolean>(false);
 const searching = ref<boolean>(false);
 const searched = ref<boolean>(false);
-const matchedIds = ref<string[]>([]);
+const matchedCodes = ref<string[]>([]);
 
 const methodOptions = METHOD_ENUM.map(item => ({ label: item.label, value: item.value }));
 
@@ -92,7 +92,7 @@ const formState = ref<{
 
 const show = (): void => {
   formState.value = { method: 'GET', status_code: 200 };
-  matchedIds.value = [];
+  matchedCodes.value = [];
   searched.value = false;
   visible.value = true;
 };
@@ -101,7 +101,7 @@ const close = (): void => {
   visible.value = false;
 };
 
-/** 执行匹配：入参校验后走桥请求，结果列示命中规则 id */
+/** 执行匹配：入参校验后走桥请求，结果列示命中规则 code */
 const onSearch = (): void => {
   const { method, url, status_code } = formState.value;
   if (!method || !url) {
@@ -116,7 +116,7 @@ const onSearch = (): void => {
   props
     .testMatch?.({ method, url, status_code })
     .then(res => {
-      matchedIds.value = Array.isArray(res?.matched) ? res.matched : [];
+      matchedCodes.value = Array.isArray(res?.matched) ? res.matched : [];
       searched.value = true;
     })
     .finally(() => {
@@ -180,7 +180,7 @@ defineExpose({ show, close });
         border-radius: 6px;
         background: $qt-panel-bg;
 
-        .matched-id {
+        .matched-code {
           margin-right: 6px;
           word-break: break-all;
           font-family: monospace;

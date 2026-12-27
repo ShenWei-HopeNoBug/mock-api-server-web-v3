@@ -34,19 +34,19 @@
           :data-source="tableData"
           :pagination="false"
           :loading="tableLoading"
-          row-key="id"
+          row-key="code"
           :scroll="{ x: 1500, y: tableHeight }"
         >
           <template #bodyCell="{ text, column, record }">
             <template v-if="column.key === 'enabled'">
               <a-switch
                 :checked="Boolean(record.enabled)"
-                :loading="record.id === togglingId"
+                :loading="record.code === togglingCode"
                 @change="onToggleEnabled(record)"
               />
             </template>
 
-            <template v-else-if="column.key === 'id'">
+            <template v-else-if="column.key === 'code'">
               <template v-if="text">
                 <span class="code-text">{{ text }}</span>
                 <CopyIcon :text="text" :tooltip="true" />
@@ -263,8 +263,8 @@ const tableHeight = ref<number>(defaultTableHeight);
 const pagination = reactive(cloneDeep(initPagination));
 /** 规则表单提交态 */
 const formLoading = ref<boolean>(false);
-/** 正在切换启用态的规则 id（switch 行级 loading） */
-const togglingId = ref<string>('');
+/** 正在切换启用态的规则 code（switch 行级 loading） */
+const togglingCode = ref<string>('');
 
 /** 各操作 loading 状态 */
 const loadingMap = reactive<Record<string, boolean>>({
@@ -334,7 +334,7 @@ const statusToTags = (status: number | number[] | undefined): string[] => {
 /** 规则行 → 表单扁平态（编辑/复制回填） */
 const ruleToForm = (record: CaptureRuleManager.RuleRecord): CaptureRuleManager.RuleForm => {
   return {
-    id: record.id,
+    code: record.code,
     name: record.name,
     enabled: record.enabled !== false,
     method: record.trigger?.method ?? [],
@@ -468,12 +468,12 @@ const onEdit = (record: CaptureRuleManager.RuleRecord = {}): void => {
 };
 
 /**
- * 复制按钮点击：新建态预填原值（id 清空待重输）。
+ * 复制按钮点击：新建态预填原值（code 清空待重输）。
  * @param record 行数据
  */
 const onCopy = (record: CaptureRuleManager.RuleRecord = {}): void => {
   const form = ruleToForm(record);
-  form.id = '';
+  form.code = '';
   form.name = record.name ? `${record.name}（副本）` : '';
   ruleFormModalRef.value?.show?.({ isEdit: false, formData: form });
 };
@@ -498,23 +498,23 @@ const doUpsert = (rule: CaptureConfigType.CaptureRule, isEdit: boolean): void =>
 
 /**
  * 规则表单提交。
- * 新建态先判重：id 模糊查询 + 精确匹配，存在 → 表单错误不提交
+ * 新建态先判重：code 模糊查询 + 精确匹配，存在 → 表单错误不提交
  * （避免 upsert 语义静默覆盖既有规则）。
  * @param payload 装配好的规则 + 模式
  */
 const onFormSubmit = (payload: CaptureRuleManager.SubmitPayload = {}): void => {
   const { rule = {}, isEdit = false } = payload;
-  const { id = '' } = rule;
+  const { code = '' } = rule;
   formLoading.value = true;
   if (isEdit) {
     doUpsert(rule, true);
     return;
   }
-  getRulePage({ id, page_num: 1, page_size: 50 })
+  getRulePage({ code, page_num: 1, page_size: 50 })
     .then(res => {
-      const dup = (Array.isArray(res?.list) ? res.list : []).some(item => item.id === id);
+      const dup = (Array.isArray(res?.list) ? res.list : []).some(item => item.code === code);
       if (dup) {
-        message.error(`规则 ID「${id}」已存在`);
+        message.error(`规则 Code「${code}」已存在`);
         formLoading.value = false;
         return;
       }
@@ -530,18 +530,18 @@ const onFormSubmit = (payload: CaptureRuleManager.SubmitPayload = {}): void => {
  * @param record 行数据
  */
 const onToggleEnabled = (record: CaptureRuleManager.RuleRecord = {}): void => {
-  const { id = '' } = record;
-  if (!id) {
+  const { code = '' } = record;
+  if (!code) {
     return;
   }
-  togglingId.value = id;
+  togglingCode.value = code;
   upsertRule({ ...cloneDeep(record), enabled: !record.enabled })
     .then(() => {
       message.success('已保存，重启抓包后生效');
       fetchData(false);
     })
     .finally(() => {
-      togglingId.value = '';
+      togglingCode.value = '';
     });
 };
 
@@ -550,14 +550,14 @@ const onToggleEnabled = (record: CaptureRuleManager.RuleRecord = {}): void => {
  * @param record 行数据
  */
 const onDelete = (record: CaptureRuleManager.RuleRecord = {}): void => {
-  const { id = '' } = record;
-  if (!id) {
+  const { code = '' } = record;
+  if (!code) {
     return;
   }
   const token = generateUUID();
   requestTokenMap.delete_rule = token;
   loadingMap.delete_rule = true;
-  deleteRule({ id })
+  deleteRule({ code })
     .then(() => {
       if (requestTokenMap.delete_rule !== token) {
         return;

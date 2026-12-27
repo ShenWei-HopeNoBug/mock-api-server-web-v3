@@ -40,7 +40,7 @@ export const useCaptureRuleApi = (options: UseCaptureRuleApiOptions = {}) => {
     params: CaptureConfigType.GetRulePageParams = {},
   ): Promise<CaptureConfigType.RulePageResult> => guardedFetch('/capture_rule/list', params);
 
-  /** 规则写入（upsert 幂等覆盖：同 id 整行替换，inline switch 走同款整行回写） */
+  /** 规则写入（upsert 幂等覆盖：同 code 整行替换，inline switch 走同款整行回写） */
   const upsertRule = (
     params: CaptureConfigType.CaptureRule = {},
   ): Promise<CaptureConfigType.OperationResult> => guardedFetch('/capture_rule/upsert', params);

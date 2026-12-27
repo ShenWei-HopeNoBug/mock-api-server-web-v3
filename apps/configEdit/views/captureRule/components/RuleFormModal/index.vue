@@ -22,9 +22,9 @@
         <a-divider class="section-divider" orientation="left" orientation-margin="0">
           基本信息
         </a-divider>
-        <a-form-item label="规则 ID" name="id">
+        <a-form-item label="规则 Code" name="code">
           <a-input
-            v-model:value="formState.id"
+            v-model:value="formState.code"
             :disabled="isEdit"
             :maxlength="100"
             placeholder="稳定身份标识，创建后不可改"
@@ -216,7 +216,7 @@ const sinkOptions = computed(() => buildOptions(props.sinks, formState.value.sin
 
 /** 校验规则 */
 const formRules = {
-  id: [{ required: true, message: '请输入规则 ID' }],
+  code: [{ required: true, message: '请输入规则 Code' }],
   name: [{ required: true, message: '请输入规则名称' }],
   url_pattern: [{ required: true, message: '请输入 url 正则' }],
   event_type: [{ required: true, message: '请选择事件类型' }],
@@ -298,7 +298,7 @@ const onSave = (): void => {
 
       const form = formState.value;
       const rule: CaptureConfigType.CaptureRule = {
-        id: form.id,
+        code: form.code,
         name: form.name,
         enabled: form.enabled !== false,
         trigger: {

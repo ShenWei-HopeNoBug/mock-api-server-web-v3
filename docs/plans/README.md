@@ -12,10 +12,11 @@
 
 capture.db 三实体（事件类型/触发规则/投递 sink）GUI 管理面板：configEdit `/capture` 路由组三 tab。上游总体方案见 `mock-api-server` 仓 `docs/plans/v0_1_7/capture/`。
 
-| 文档                                                                                | 范围                                                        | 说明                                                                                                   | 状态   |
-| ----------------------------------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------ |
-| [capture-config-web-plan](v0_1_7/capture/capture-config-web-plan.md)                | `apps/configEdit` / `types/qt/captureConfig.d.ts`           | `/capture` 路由组 + CaptureLayout 三 tab（事件类型/触发规则/投递 sink）CRUD 视图 + `captureConfig` 桥 hooks | 已实施 |
-| [rule-form-baseform-changes](v0_1_7/capture/rule-form-baseform-changes.md)          | `captureRule` / `src/components/form` / Qt `capture_db.py`  | RuleFormModal 迁 BaseForm（9 字段纯配置 + 新增 `after` 插槽）+ enabled 出表单改操作列启停 + 服务端「缺省=不更新」语义（新建默认停用） | 已实施 |
+| 文档                                                                           | 范围                                                       | 说明                                                                                                                                  | 状态   |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| [capture-config-web-plan](v0_1_7/capture/capture-config-web-plan.md)           | `apps/configEdit` / `types/qt/captureConfig.d.ts`          | `/capture` 路由组 + CaptureLayout 三 tab（事件类型/触发规则/投递 sink）CRUD 视图 + `captureConfig` 桥 hooks                           | 已实施 |
+| [rule-form-baseform-changes](v0_1_7/capture/rule-form-baseform-changes.md)     | `captureRule` / `src/components/form` / Qt `capture_db.py` | RuleFormModal 迁 BaseForm（9 字段纯配置 + 新增 `after` 插槽）+ enabled 出表单改操作列启停 + 服务端「缺省=不更新」语义（新建默认停用） | 已实施 |
+| [rule-form-candidates-changes](v0_1_7/capture/rule-form-candidates-changes.md) | `captureRule`（RuleFormModal + useFormColumns）            | 词表/sink 候选 props 下沉：useFormColumns 内建桥自拉（弹窗数据自治），父视图搜索/表格数据源保留                                       | 已实施 |
 
 ## v0_1_6/
 

@@ -35,6 +35,7 @@
           :pagination="false"
           :loading="tableLoading"
           row-key="code"
+          :row-class-name="getEnabledRowClass"
           :scroll="{ x: 1400, y: tableHeight }"
         >
           <template #bodyCell="{ text, column, record }">
@@ -144,7 +145,7 @@ import { message, Modal } from 'ant-design-vue';
 const [modal, contextHolder] = Modal.useModal();
 import { DownOutlined, FilterOutlined } from '@ant-design/icons-vue';
 import { cloneDeep, isPlainObject } from 'lodash-es';
-import { generateUUID } from '@/utils';
+import { generateUUID, getEnabledRowClass } from '@/utils';
 import SearchForm from '@/components/form/SearchForm/index.vue';
 import Spin from '@/components/Spin/index.vue';
 import CopyIcon from '@/components/CopyIcon/index.vue';

@@ -20,6 +20,7 @@ capture.db 三实体（事件类型/触发规则/投递 sink）GUI 管理面板�
 | [test-match-baseform-changes](v0_1_7/capture/test-match-baseform-changes.md)   | `captureRule`（TestMatchModal）                            | TestMatchModal 迁 BaseForm（3 字段纯配置 + 手写校验下沉 rules）                                                                       | 已实施 |
 | [type-sink-baseform-changes](v0_1_7/capture/type-sink-baseform-changes.md)     | `captureEventType`/`captureSink` / Qt `capture_db.py`      | TypeFormModal+SinkFormModal 迁 BaseForm + sink enabled 出表单改操作列启停 + 三实体 DAO enabled 缺省语义统一（缺省=停用/保留）         | 已实施 |
 | [rule-status-list-changes](v0_1_7/capture/rule-status-list-changes.md)         | `captureRule` / `types/qt/captureConfig.d.ts`              | `response_status` 收窄 `number[]`（空=任意）：表单恒发数组 + helper 去标量分支（Qt 侧契约收窄，同批）                                 | 已实施 |
+| [enabled-row-state-changes](v0_1_7/capture/enabled-row-state-changes.md)       | `captureRule` / `captureSink` 两表                         | 启用/禁用行底色接入：复用 `getEnabledRowClass` + 全局 `qt-row--*` 规则（v0_1_6 机制延伸）                                             | 已实施 |
 
 ## v0_1_6/
 

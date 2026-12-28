@@ -109,15 +109,11 @@ const close = (): void => {
 };
 
 /**
- * tags → int/int[]：唯一值退化为 int（对齐 DAO 的 int/List[int] 契约）
+ * tags → int[]：契约收窄为 int 数组（空数组 = 任意状态，不退化标量）
  * @param tags tags 原始值
  */
-const normalizeStatus = (tags: string[] = []): number | number[] | undefined => {
-  const nums = (tags ?? []).map(tag => Number(tag));
-  if (!nums.length) {
-    return undefined;
-  }
-  return nums.length === 1 ? nums[0] : nums;
+const normalizeStatus = (tags: string[] = []): number[] => {
+  return (tags ?? []).map(tag => Number(tag));
 };
 
 /** 提交入口：BaseForm 内部完成校验后 emit submit */

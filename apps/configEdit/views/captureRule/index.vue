@@ -289,13 +289,9 @@ const loadOptions = (): void => {
   });
 };
 
-/** status 归一为数组（int/int[] 契约 → 渲染列表） */
+/** status 归一为数组（int[] 契约 → 渲染列表；空 = 任意） */
 const statusList = (record: CaptureRuleManager.RuleRecord): number[] => {
-  const status = record.trigger?.response_status;
-  if (status == null) {
-    return [];
-  }
-  return Array.isArray(status) ? status : [status];
+  return record.trigger?.response_status ?? [];
 };
 
 /** 事件类型 tooltip：词表释义 */
@@ -322,12 +318,9 @@ const sinkTagTooltip = (code: string): string => {
   return sink.enabled === false ? '该 sink 已停用' : code;
 };
 
-/** status int/int[] → tags string[]（表单回填用） */
-const statusToTags = (status: number | number[] | undefined): string[] => {
-  if (status == null) {
-    return [];
-  }
-  return (Array.isArray(status) ? status : [status]).map(String);
+/** status int[] → tags string[]（表单回填用） */
+const statusToTags = (status: number[] | undefined): string[] => {
+  return (status ?? []).map(String);
 };
 
 /** 规则行 → 表单扁平态（编辑/复制回填） */

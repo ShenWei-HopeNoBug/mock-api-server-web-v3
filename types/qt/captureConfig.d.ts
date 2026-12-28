@@ -76,7 +76,7 @@ export declare namespace CaptureConfigType {
     source?: string;
     method?: string[];
     url_pattern?: string;
-    response_status?: number | number[];
+    response_status?: number[];
   }
 
   /** 命中后产出事件的语义封装 */

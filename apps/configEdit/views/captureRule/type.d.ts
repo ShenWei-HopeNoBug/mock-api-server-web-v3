@@ -33,7 +33,7 @@ export declare namespace CaptureRuleManager {
     /** trigger.method 多选 */
     method?: string[];
     url_pattern?: string;
-    /** trigger.response_status tags 输入原始值（string[]），提交时归一为 int/int[] */
+    /** trigger.response_status tags 输入原始值（string[]），提交时归一为 int[]（空=任意） */
     response_status?: string[];
     event_type?: string;
     description?: string;

@@ -19,6 +19,7 @@ capture.db 三实体（事件类型/触发规则/投递 sink）GUI 管理面板�
 | [rule-form-candidates-changes](v0_1_7/capture/rule-form-candidates-changes.md) | `captureRule`（RuleFormModal + useFormColumns）            | 词表/sink 候选 props 下沉：useFormColumns 内建桥自拉（弹窗数据自治），父视图搜索/表格数据源保留                                       | 已实施 |
 | [test-match-baseform-changes](v0_1_7/capture/test-match-baseform-changes.md)   | `captureRule`（TestMatchModal）                            | TestMatchModal 迁 BaseForm（3 字段纯配置 + 手写校验下沉 rules）                                                                       | 已实施 |
 | [type-sink-baseform-changes](v0_1_7/capture/type-sink-baseform-changes.md)     | `captureEventType`/`captureSink` / Qt `capture_db.py`      | TypeFormModal+SinkFormModal 迁 BaseForm + sink enabled 出表单改操作列启停 + 三实体 DAO enabled 缺省语义统一（缺省=停用/保留）         | 已实施 |
+| [rule-status-list-changes](v0_1_7/capture/rule-status-list-changes.md)         | `captureRule` / `types/qt/captureConfig.d.ts`              | `response_status` 收窄 `number[]`（空=任意）：表单恒发数组 + helper 去标量分支（Qt 侧契约收窄，同批）                                 | 已实施 |
 
 ## v0_1_6/
 

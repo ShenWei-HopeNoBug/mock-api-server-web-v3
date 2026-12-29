@@ -151,7 +151,6 @@ export declare namespace CaptureConfigType {
     enabled?: boolean;
     session_id?: string;
     workdir?: string;
-    devin_path?: string;
     retry_seconds?: number;
     queue_cap?: number;
     /** 被规则绑定数（删除警告的前置信号） */
@@ -180,7 +179,6 @@ export declare namespace CaptureConfigType {
     enabled?: boolean;
     session_id?: string;
     workdir?: string;
-    devin_path?: string;
     retry_seconds?: number;
     queue_cap?: number;
   }

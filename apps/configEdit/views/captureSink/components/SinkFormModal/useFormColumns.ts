@@ -10,7 +10,7 @@ interface Ctx {
 
 /**
  * SinkFormModal 表单列配置。
- * workdir/devin_path 走 #input 插槽（input+选择按钮组合），type 提示与 workdir 警告走 #after。
+ * workdir 走 #input 插槽（input+选择按钮组合），type 提示与 workdir 警告走 #after。
  */
 export const useFormColumns = (ctx: Ctx) => {
   const { isEdit } = ctx;
@@ -55,12 +55,6 @@ export const useFormColumns = (ctx: Ctx) => {
       key: 'workdir',
       slot: true,
       after: true,
-      inputType: '#input#',
-    },
-    {
-      label: 'devin 路径',
-      key: 'devin_path',
-      slot: true,
       inputType: '#input#',
     },
     {

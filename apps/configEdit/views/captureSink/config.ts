@@ -78,12 +78,6 @@ const sinkTableColumns: CaptureSinkManager.TableColumn[] = [
     width: 220,
   },
   {
-    title: 'devin 路径',
-    dataIndex: 'devin_path',
-    key: 'devin_path',
-    width: 220,
-  },
-  {
     title: '引用规则数',
     dataIndex: 'ref_count',
     key: 'ref_count',

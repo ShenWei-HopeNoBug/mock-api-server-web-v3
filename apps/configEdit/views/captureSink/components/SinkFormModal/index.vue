@@ -20,7 +20,7 @@
         :form-props="formProps"
         @submit="onSubmit"
       >
-        <!-- workdir/devin_path：input + 选择按钮组合（写回 BaseForm formState） -->
+        <!-- workdir：input + 选择目录按钮组合（写回 BaseForm formState） -->
         <template #input="scoped">
           <div v-if="scoped.options.key === 'workdir'" class="path-input">
             <a-input
@@ -32,14 +32,6 @@
             <a-button :loading="pickingDir" @click="onPickDirectory(scoped.form)">
               选择目录…
             </a-button>
-          </div>
-          <div v-else-if="scoped.options.key === 'devin_path'" class="path-input">
-            <a-input
-              v-model:value="scoped.form.devin_path"
-              placeholder="留空自动探测（PATH → 常见安装位）"
-              allow-clear
-            />
-            <a-button :loading="pickingFile" @click="onPickFile(scoped.form)">选择文件…</a-button>
           </div>
         </template>
         <!-- 表单项底部：type 固定提示 + workdir 路径形态警告 -->
@@ -75,16 +67,11 @@ interface Props {
   pickDirectory?: (
     params: CaptureConfigType.PickDirectoryParams,
   ) => Promise<CaptureConfigType.PickPathResult>;
-  /** 文件选择（/system/pick_file，父视图注入走桥） */
-  pickFile?: (
-    params: CaptureConfigType.PickFileParams,
-  ) => Promise<CaptureConfigType.PickPathResult>;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   loading: false,
   pickDirectory: undefined,
-  pickFile: undefined,
 });
 
 const emits = defineEmits<{
@@ -95,7 +82,6 @@ const visible = ref<boolean>(false);
 const isEdit = ref<boolean>(false);
 const baseFormRef = ref<InstanceType<typeof BaseForm> | null>(null);
 const pickingDir = ref<boolean>(false);
-const pickingFile = ref<boolean>(false);
 const workdirWarning = ref<string>('');
 
 /** 表单扁平初始态（BaseForm 于挂载前读入；enabled 出表单，服务端缺省语义接管） */
@@ -150,25 +136,6 @@ const onPickDirectory = (form: CommonObject): void => {
     });
 };
 
-/** 选择文件 → 回填 devin_path（*.exe 过滤） */
-const onPickFile = (form: CommonObject): void => {
-  pickingFile.value = true;
-  props
-    .pickFile?.({
-      title: '选择 devin 可执行文件',
-      filter: 'Executable (*.exe)',
-      default: form.devin_path ?? '',
-    })
-    .then(res => {
-      if (res?.path) {
-        form.devin_path = res.path;
-      }
-    })
-    .finally(() => {
-      pickingFile.value = false;
-    });
-};
-
 /** 提交入口：BaseForm 内部完成校验后 emit submit */
 const triggerSubmit = (): void => {
   baseFormRef.value?.submit?.();
@@ -182,7 +149,6 @@ const onSubmit = (form: CommonObject = {}): void => {
       type: form.type || 'devin_cli',
       session_id: form.session_id,
       workdir: form.workdir,
-      devin_path: form.devin_path ?? '',
       retry_seconds: form.retry_seconds,
       queue_cap: form.queue_cap,
     },

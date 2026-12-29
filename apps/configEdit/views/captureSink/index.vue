@@ -5,6 +5,7 @@
       <div class="collapse-row">
         <div class="left-actions">
           <a-button class="btn" type="primary" @click="onAdd">新建 Sink</a-button>
+          <a-button class="btn" :loading="probing" @click="onProbe">探测 devin</a-button>
         </div>
         <a-button class="btn filter-toggle" @click="searchCollapsed = !searchCollapsed">
           <FilterOutlined />
@@ -65,13 +66,6 @@
               <span v-else>-</span>
             </template>
 
-            <template v-else-if="column.key === 'devin_path'">
-              <a-tooltip v-if="text" placement="topLeft" :title="text">
-                <span class="truncate-text">{{ text }}</span>
-              </a-tooltip>
-              <span v-else class="any-text">自动探测</span>
-            </template>
-
             <template v-else-if="column.key === 'ref_count'">
               {{ record.ref_count || 0 }}
             </template>
@@ -86,13 +80,6 @@
                   <a-button type="link">{{ record.enabled ? '禁用' : '启用' }}</a-button>
                 </a-popconfirm>
                 <a-button type="link" @click="onEdit(record)">编辑</a-button>
-                <a-button
-                  type="link"
-                  :loading="probingCode === record.code"
-                  @click="onProbe(record)"
-                >
-                  探测
-                </a-button>
                 <a-popconfirm
                   :title="
                     record.ref_count > 0
@@ -130,7 +117,6 @@
       ref="sinkFormModalRef"
       :loading="formLoading"
       :pick-directory="pickDirectory"
-      :pick-file="pickFile"
       @submit="onFormSubmit"
     />
   </div>
@@ -166,14 +152,13 @@ import SinkFormModal from './components/SinkFormModal/index.vue';
 
 const { searchFormItemColRef } = useSearchFormResize();
 
-const { getSinkPage, upsertSink, deleteSink, probeDevin, pickDirectory, pickFile } =
-  useCaptureSinkApi({
-    onReady: () => {
-      nextTick(() => {
-        onSearchSubmit(initSearchForm);
-      });
-    },
-  });
+const { getSinkPage, upsertSink, deleteSink, probeDevin, pickDirectory } = useCaptureSinkApi({
+  onReady: () => {
+    nextTick(() => {
+      onSearchSubmit(initSearchForm);
+    });
+  },
+});
 
 /** sink 表单弹窗实例 */
 const sinkFormModalRef = ref<InstanceType<typeof SinkFormModal> | null>(null);
@@ -198,8 +183,8 @@ const tableHeight = ref<number>(defaultTableHeight);
 const pagination = reactive(cloneDeep(initPagination));
 /** sink 表单提交态 */
 const formLoading = ref<boolean>(false);
-/** 正在执行探测的 sink code（行级 loading） */
-const probingCode = ref<string>('');
+/** devin 环境探测执行中（页级 loading） */
+const probing = ref<boolean>(false);
 
 /** 各操作 loading 状态 */
 const loadingMap = reactive<Record<string, boolean>>({
@@ -320,7 +305,6 @@ const sinkToForm = (record: CaptureSinkManager.SinkRecord): CaptureSinkManager.S
     type: record.type || 'devin_cli',
     session_id: record.session_id ?? '',
     workdir: record.workdir ?? '',
-    devin_path: record.devin_path ?? '',
     retry_seconds: record.retry_seconds,
     queue_cap: record.queue_cap,
   };
@@ -395,7 +379,6 @@ const onToggleEnabled = (record: CaptureSinkManager.SinkRecord = {}): void => {
       enabled: !record.enabled,
       session_id: record.session_id,
       workdir: record.workdir,
-      devin_path: record.devin_path,
       retry_seconds: record.retry_seconds,
       queue_cap: record.queue_cap,
     },
@@ -412,13 +395,10 @@ const PROBE_SOURCE_LABEL: Record<string, string> = {
   candidate: '常见安装位',
 };
 
-/**
- * 探测按钮点击：走装配同款 resolve_devin_path 链，结果 Modal 展示。
- * @param record 行数据
- */
-const onProbe = (record: CaptureSinkManager.SinkRecord = {}): void => {
-  probingCode.value = record.code ?? '';
-  probeDevin({ devin_path: record.devin_path ?? '' })
+/** 探测按钮点击：全局环境解析链（agent_dispatch.devin_path → PATH → 安装位），结果 Modal 展示 */
+const onProbe = (): void => {
+  probing.value = true;
+  probeDevin({})
     .then(res => {
       const { path = null, source = null } = res || {};
       if (path) {
@@ -439,7 +419,7 @@ const onProbe = (record: CaptureSinkManager.SinkRecord = {}): void => {
       }
     })
     .finally(() => {
-      probingCode.value = '';
+      probing.value = false;
     });
 };
 

@@ -25,7 +25,6 @@ export declare namespace CaptureSinkManager {
     type?: string;
     session_id?: string;
     workdir?: string;
-    devin_path?: string;
     retry_seconds?: number;
     queue_cap?: number;
   }

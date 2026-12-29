@@ -60,10 +60,5 @@ export const useCaptureSinkApi = (options: UseCaptureSinkApiOptions = {}) => {
     params: CaptureConfigType.PickDirectoryParams = {},
   ): Promise<CaptureConfigType.PickPathResult> => guardedFetch('/system/pick_directory', params);
 
-  /** 文件选择（QFileDialog；path=null 表示取消） */
-  const pickFile = (
-    params: CaptureConfigType.PickFileParams = {},
-  ): Promise<CaptureConfigType.PickPathResult> => guardedFetch('/system/pick_file', params);
-
-  return { isReady, getSinkPage, upsertSink, deleteSink, probeDevin, pickDirectory, pickFile };
+  return { isReady, getSinkPage, upsertSink, deleteSink, probeDevin, pickDirectory };
 };

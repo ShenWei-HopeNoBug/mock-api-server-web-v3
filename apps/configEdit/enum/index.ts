@@ -17,5 +17,8 @@ export const METHOD_ENUM: CommonType.EnumItem[] = [
   { label: 'OPTIONS', value: 'OPTIONS' },
 ];
 
-/** sink 执行体类型枚举（当前仅 devin_cli，留扩展位） */
-export const SINK_TYPE_ENUM: CommonType.EnumItem[] = [{ label: 'devin_cli', value: 'devin_cli' }];
+/** sink 执行体类型枚举（devin_cli=瞬时注入 / devin_acp=常驻 pinned 会话；表单分类型参数区后置） */
+export const SINK_TYPE_ENUM: CommonType.EnumItem[] = [
+  { label: 'devin_cli', value: 'devin_cli' },
+  { label: 'devin_acp', value: 'devin_acp' },
+];

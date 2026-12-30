@@ -37,7 +37,7 @@
         <!-- 表单项底部：type 固定提示 + workdir 路径形态警告 -->
         <template #after="scoped">
           <div v-if="scoped.options.key === 'type'" class="field-tip">
-            当前仅支持 devin_cli 执行体
+            类型暂不支持表单编辑（devin_acp 请经 DB 直插）
           </div>
           <div
             v-else-if="scoped.options.key === 'workdir' && workdirWarning"

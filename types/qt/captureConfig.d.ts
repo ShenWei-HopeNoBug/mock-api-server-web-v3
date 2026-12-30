@@ -153,6 +153,8 @@ export declare namespace CaptureConfigType {
     workdir?: string;
     retry_seconds?: number;
     queue_cap?: number;
+    /** devin_acp 专属：单回合超时（秒）→ session/cancel */
+    prompt_timeout?: number;
     /** 被规则绑定数（删除警告的前置信号） */
     ref_count?: number;
     created_at?: string;
@@ -181,6 +183,8 @@ export declare namespace CaptureConfigType {
     workdir?: string;
     retry_seconds?: number;
     queue_cap?: number;
+    /** devin_acp 专属：单回合超时（秒）→ session/cancel */
+    prompt_timeout?: number;
   }
 
   /** 协议：/agent_sink/upsert */

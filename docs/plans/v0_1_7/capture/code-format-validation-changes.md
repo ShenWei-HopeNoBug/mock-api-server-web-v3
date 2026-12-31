@@ -31,7 +31,7 @@
 
 | 日期       | commit | 内容                                                                                 |
 | ---------- | ------ | ------------------------------------------------------------------------------------ |
-| 2026-12-31 | 待回填 | `feat(configEdit)`：constants 单源 + 三表单 `extraRules`（新建态）+ placeholder 范本 |
+| 2026-12-31 | `818a874` | `feat(configEdit)`：constants 单源 + 三表单 `extraRules`（新建态）+ placeholder 范本；eslint/prettier/build 全过 |
 
 ## 6. 方案修正
 

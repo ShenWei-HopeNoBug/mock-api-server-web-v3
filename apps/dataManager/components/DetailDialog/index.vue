@@ -16,11 +16,7 @@
           <InfoDescription :columns="infoColumns" :info-item-style="infoItemStyle" align="left">
             <template #value="scoped">
               <div v-if="scoped.rowKey === 'url'" class="url-cell">
-                <template v-if="scoped.value">
-                  <span class="url-text">{{ scoped.value }}</span>
-                  <CopyIcon :text="scoped.value" :tooltip="true" />
-                </template>
-                <template v-else>-</template>
+                <CopyableText :text="scoped.value" />
               </div>
               <div
                 v-else-if="scoped.rowKey === 'params' || scoped.rowKey === 'response'"
@@ -106,7 +102,7 @@ import { RightOutlined } from '@ant-design/icons-vue';
 import JsonInput from '@/components/ui/input/JsonInput/index.vue';
 import InfoDescription from '@/components/InfoDescription/index.vue';
 import Spin from '@/components/Spin/index.vue';
-import CopyIcon from '@/components/CopyIcon/index.vue';
+import CopyableText from '@/components/CopyableText/index.vue';
 import type { DetailDialogType } from './type';
 import type { InfoDescriptionType } from '@/components/InfoDescription/type';
 import type { DataManagerType } from '#/qt/dataManager';
@@ -384,11 +380,6 @@ defineExpose({
       .url-cell {
         display: flex;
         align-items: center;
-
-        .url-text {
-          word-break: break-all;
-          margin-right: 6px;
-        }
       }
     }
 

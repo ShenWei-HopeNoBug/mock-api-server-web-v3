@@ -42,12 +42,8 @@
         >
           <template #bodyCell="{ column, record }">
             <template v-if="column.key === 'id'">
-              <template v-if="record.id">
-                <span class="url-text">{{ record.id }}</span>
-                <!-- 排序模式隐藏复制按钮，减少拖拽交互干扰 -->
-                <CopyIcon v-if="!isSortMode" :text="record.id" :tooltip="true" />
-              </template>
-              <template v-else>-</template>
+              <!-- 排序模式隐藏复制按钮，减少拖拽交互干扰 -->
+              <CopyableText :text="record.id" :copyable="!isSortMode" />
             </template>
 
             <template v-else-if="column.key === 'name'">
@@ -125,7 +121,7 @@ import { computed, nextTick, onBeforeUnmount, ref } from 'vue';
 import { message } from 'ant-design-vue';
 import Sortable from 'sortablejs';
 import VariantFormDialog from '@apps/dataManager/components/VariantFormDialog/index.vue';
-import CopyIcon from '@/components/CopyIcon/index.vue';
+import CopyableText from '@/components/CopyableText/index.vue';
 import type { VariantEditorDialogType } from './type';
 import { variantTableColumns } from '@apps/dataManager/components/VariantFormDialog/config';
 import { useDataManagerApi } from '@apps/dataManager/hooks/useDataManagerApi';
@@ -526,11 +522,6 @@ defineExpose({
     align-items: center;
     flex-wrap: wrap;
     gap: 2px;
-  }
-
-  .url-text {
-    margin-right: 6px;
-    word-break: break-all;
   }
 
   .variant-name {

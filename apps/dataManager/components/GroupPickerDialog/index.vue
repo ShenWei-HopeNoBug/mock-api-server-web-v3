@@ -52,11 +52,7 @@
         >
           <template #bodyCell="{ text, column, record }">
             <template v-if="column.key === 'id'">
-              <template v-if="text">
-                <span class="url-text">{{ text }}</span>
-                <CopyIcon :text="text" :tooltip="true" />
-              </template>
-              <template v-else>-</template>
+              <CopyableText :text="text" />
             </template>
             <template v-else-if="column.key === 'name'">
               <span class="group-name">{{ text || '未命名组' }}</span>
@@ -100,7 +96,7 @@ import { DownOutlined, FilterOutlined } from '@ant-design/icons-vue';
 import type { TableRowSelection } from 'ant-design-vue/es/table/interface';
 import { useRouter } from 'vue-router';
 import SearchForm from '@/components/form/SearchForm/index.vue';
-import CopyIcon from '@/components/CopyIcon/index.vue';
+import CopyableText from '@/components/CopyableText/index.vue';
 import { getEnabledRowClass } from '@/utils';
 import {
   testGroupSearchFormColumns,
@@ -347,11 +343,6 @@ defineExpose({ show, close });
     }
 
     // ID 单元格：文本内联折行、图标跟末行结尾，margin 留出与图标的间距
-    .url-text {
-      margin-right: 8px;
-      word-break: break-all;
-    }
-
     :deep(.copy-icon) {
       vertical-align: -1px; // 图标对齐文本基线略下沉，跟末行字符视觉对齐
     }

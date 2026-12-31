@@ -50,27 +50,15 @@
             </template>
 
             <template v-else-if="column.key === 'id'">
-              <template v-if="text">
-                <span class="url-text">{{ text }}</span>
-                <CopyIcon :text="text" :tooltip="true" />
-              </template>
-              <template v-else>-</template>
+              <CopyableText :text="text" />
             </template>
 
             <template v-else-if="column.key === 'url'">
-              <template v-if="text">
-                <span class="url-text">{{ text }}</span>
-                <CopyIcon :text="text" :tooltip="true" />
-              </template>
-              <template v-else>-</template>
+              <CopyableText :text="text" />
             </template>
 
             <template v-else-if="column.key === 'capture_session_id'">
-              <template v-if="text">
-                <span class="url-text">{{ text }}</span>
-                <CopyIcon :text="text" :tooltip="true" />
-              </template>
-              <template v-else>-</template>
+              <CopyableText :text="text" />
             </template>
 
             <template v-else-if="column.key === 'params'">
@@ -158,7 +146,7 @@ import { DownOutlined, FilterOutlined } from '@ant-design/icons-vue';
 import { generateUUID, getEnabledRowClass } from '@/utils';
 import SearchForm from '@/components/form/SearchForm/index.vue';
 import Spin from '@/components/Spin/index.vue';
-import CopyIcon from '@/components/CopyIcon/index.vue';
+import CopyableText from '@/components/CopyableText/index.vue';
 import DetailDialog from '@apps/dataManager/components/DetailDialog/index.vue';
 import UserApiEditorDialog from '@apps/dataManager/components/UserApiEditorDialog/index.vue';
 import VariantEditorDialog from '@apps/dataManager/components/VariantEditorDialog/index.vue';
@@ -742,11 +730,6 @@ const onCopy = (record: OutputManagerType.RowRecord = {}): void => {
       display: flex;
       flex-direction: row-reverse;
       align-items: center;
-    }
-
-    .url-text {
-      margin-right: 6px;
-      word-break: break-all;
     }
   }
 

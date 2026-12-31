@@ -44,19 +44,11 @@
             </template>
 
             <template v-else-if="column.key === 'code'">
-              <template v-if="text">
-                <span class="code-text">{{ text }}</span>
-                <CopyIcon :text="text" :tooltip="true" />
-              </template>
-              <template v-else>-</template>
+              <CopyableText :text="text" />
             </template>
 
             <template v-else-if="column.key === 'url_pattern'">
-              <template v-if="record.trigger?.url_pattern">
-                <span class="code-text">{{ record.trigger.url_pattern }}</span>
-                <CopyIcon :text="record.trigger.url_pattern" :tooltip="true" />
-              </template>
-              <template v-else>-</template>
+              <CopyableText :text="record.trigger?.url_pattern" />
             </template>
 
             <template v-else-if="column.key === 'method'">
@@ -162,7 +154,7 @@ import dayjs from 'dayjs';
 import { generateUUID, getEnabledRowClass } from '@/utils';
 import SearchForm from '@/components/form/SearchForm/index.vue';
 import Spin from '@/components/Spin/index.vue';
-import CopyIcon from '@/components/CopyIcon/index.vue';
+import CopyableText from '@/components/CopyableText/index.vue';
 import {
   defaultTableHeight,
   tableHeightOffset,
@@ -641,11 +633,6 @@ const onGotoRegister = (target: string): void => {
     :deep(.ant-card-body) {
       padding: 14px 20px 0;
       height: 100%;
-    }
-
-    .code-text {
-      margin-right: 6px;
-      word-break: break-all;
     }
 
     .cell-tag {

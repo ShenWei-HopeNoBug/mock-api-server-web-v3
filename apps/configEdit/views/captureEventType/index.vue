@@ -42,11 +42,7 @@
             </template>
 
             <template v-else-if="column.key === 'code'">
-              <template v-if="text">
-                <span class="code-text">{{ text }}</span>
-                <CopyIcon :text="text" :tooltip="true" />
-              </template>
-              <template v-else>-</template>
+              <CopyableText :text="text" />
             </template>
 
             <template v-else-if="column.key === 'description'">
@@ -108,7 +104,7 @@ import { cloneDeep, isPlainObject } from 'lodash-es';
 import { generateUUID } from '@/utils';
 import SearchForm from '@/components/form/SearchForm/index.vue';
 import Spin from '@/components/Spin/index.vue';
-import CopyIcon from '@/components/CopyIcon/index.vue';
+import CopyableText from '@/components/CopyableText/index.vue';
 import TypeFormModal from './components/TypeFormModal/index.vue';
 import {
   defaultTableHeight,
@@ -464,11 +460,6 @@ const onDelete = (record: CaptureEventTypeManager.EventTypeRecord = {}): void =>
     :deep(.ant-card-body) {
       padding: 14px 20px 0;
       height: 100%;
-    }
-
-    .code-text {
-      margin-right: 6px;
-      word-break: break-all;
     }
 
     .desc-text {

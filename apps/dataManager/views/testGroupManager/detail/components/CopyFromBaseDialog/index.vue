@@ -61,25 +61,13 @@
               </a-tag>
             </template>
             <template v-else-if="column.key === 'id'">
-              <template v-if="text">
-                <span class="url-text">{{ text }}</span>
-                <CopyIcon :text="text" :tooltip="true" />
-              </template>
-              <template v-else>-</template>
+              <CopyableText :text="text" />
             </template>
             <template v-else-if="column.key === 'capture_session_id'">
-              <template v-if="text">
-                <span class="url-text">{{ text }}</span>
-                <CopyIcon :text="text" :tooltip="true" />
-              </template>
-              <template v-else>-</template>
+              <CopyableText :text="text" />
             </template>
             <template v-else-if="column.key === 'url'">
-              <template v-if="text">
-                <span class="url-text">{{ text }}</span>
-                <CopyIcon :text="text" :tooltip="true" />
-              </template>
-              <template v-else>-</template>
+              <CopyableText :text="text" />
             </template>
             <template v-else-if="column.key === 'operation'">
               <a-button type="link" @click="onDetail(record)">查看详情</a-button>
@@ -114,7 +102,7 @@ import { message } from 'ant-design-vue';
 import { DownOutlined, FilterOutlined, QuestionCircleOutlined } from '@ant-design/icons-vue';
 import type { TableRowSelection } from 'ant-design-vue/es/table/interface';
 import SearchForm from '@/components/form/SearchForm/index.vue';
-import CopyIcon from '@/components/CopyIcon/index.vue';
+import CopyableText from '@/components/CopyableText/index.vue';
 import DetailDialog from '@apps/dataManager/components/DetailDialog/index.vue';
 import { getEnabledRowClass } from '@/utils';
 import {
@@ -367,11 +355,6 @@ defineExpose({ show, close });
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
-  }
-
-  .url-text {
-    margin-right: 6px;
-    word-break: break-all;
   }
 
   .footer-bar {

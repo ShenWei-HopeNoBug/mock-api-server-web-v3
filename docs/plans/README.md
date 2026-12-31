@@ -24,6 +24,14 @@ capture.db 三实体（事件类型/触发规则/投递 sink）GUI 管理面板�
 | [event-desc-dispatch-changes](v0_1_7/capture/event-desc-dispatch-changes.md)           | `types/qt/captureConfig.d.ts` / `captureEventType` / `captureRule` | `RuleEvent` +`type_description` + 双「描述」label 消歧（类型释义/投递备注）+ tooltip 改取随行值（Qt 侧同批）                          | 已实施 |
 | [sink-probe-devin-removal-changes](v0_1_7/capture/sink-probe-devin-removal-changes.md) | `captureSink` / `useCaptureSinkApi` / `captureConfig.d.ts`         | sink tab「探测 devin」按钮 + `/agent_sink/probe_devin` 协议类型移除（env 域全局入口已担探测可见化，Qt 侧同批）                        | 已实施 |
 
+### shared/
+
+`src/components` 共享组件层演进：跨子应用通用模式的收敛与抽取。
+
+| 文档                                                            | 范围                                        | 说明                                                                     | 状态   |
+| --------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------ | ------ |
+| [copyable-text-changes](v0_1_7/shared/copyable-text-changes.md) | `src/components` / configEdit / dataManager | 「文本 + `CopyIcon` + 空值 `-`」模式抽 `CopyableText`，10 文件 13 处迁移 | 已实施 |
+
 ## v0_1_6/
 
 新版本迭代目录，按功能域分设子目录。

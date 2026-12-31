@@ -43,11 +43,7 @@
             </template>
 
             <template v-else-if="column.key === 'code'">
-              <template v-if="text">
-                <span class="code-text">{{ text }}</span>
-                <CopyIcon :text="text" :tooltip="true" />
-              </template>
-              <template v-else>-</template>
+              <CopyableText :text="text" />
             </template>
 
             <template v-else-if="column.key === 'session_id'">
@@ -58,11 +54,7 @@
             </template>
 
             <template v-else-if="column.key === 'workdir'">
-              <template v-if="text">
-                <span class="code-text">{{ text }}</span>
-                <CopyIcon :text="text" :tooltip="true" />
-              </template>
-              <template v-else>-</template>
+              <CopyableText :text="text" />
             </template>
 
             <template v-else-if="column.key === 'ref_count'">
@@ -129,7 +121,7 @@ import { cloneDeep, isPlainObject } from 'lodash-es';
 import { generateUUID, getEnabledRowClass } from '@/utils';
 import SearchForm from '@/components/form/SearchForm/index.vue';
 import Spin from '@/components/Spin/index.vue';
-import CopyIcon from '@/components/CopyIcon/index.vue';
+import CopyableText from '@/components/CopyableText/index.vue';
 import {
   defaultTableHeight,
   tableHeightOffset,
@@ -489,11 +481,6 @@ const onDelete = (record: CaptureSinkManager.SinkRecord = {}): void => {
     :deep(.ant-card-body) {
       padding: 14px 20px 0;
       height: 100%;
-    }
-
-    .code-text {
-      margin-right: 6px;
-      word-break: break-all;
     }
 
     .truncate-text {

@@ -44,19 +44,11 @@
             </template>
 
             <template v-else-if="column.key === 'id'">
-              <template v-if="text">
-                <span class="url-text">{{ text }}</span>
-                <CopyIcon :text="text" :tooltip="true" />
-              </template>
-              <template v-else>-</template>
+              <CopyableText :text="text" />
             </template>
 
             <template v-else-if="column.key === 'url'">
-              <template v-if="text">
-                <span class="url-text">{{ text }}</span>
-                <CopyIcon :text="text" :tooltip="true" />
-              </template>
-              <template v-else>-</template>
+              <CopyableText :text="text" />
             </template>
 
             <template v-else-if="column.key === 'params'">
@@ -116,7 +108,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { ArrowLeftOutlined, QuestionCircleOutlined } from '@ant-design/icons-vue';
 import { cloneDeep } from 'lodash-es';
 import Spin from '@/components/Spin/index.vue';
-import CopyIcon from '@/components/CopyIcon/index.vue';
+import CopyableText from '@/components/CopyableText/index.vue';
 import { getEnabledRowClass } from '@/utils';
 import UserApiEditorDialog from '@apps/dataManager/components/UserApiEditorDialog/index.vue';
 import VariantEditorDialog from '@apps/dataManager/components/VariantEditorDialog/index.vue';
@@ -413,11 +405,6 @@ const onCopyFromBaseSubmit = (payload: { ids?: string[]; copy_variants?: boolean
     :deep(.ant-card-body) {
       padding: 14px 20px;
       height: 100%;
-    }
-
-    .url-text {
-      margin-right: 6px;
-      word-break: break-all;
     }
 
     .params {

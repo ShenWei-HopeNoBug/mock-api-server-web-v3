@@ -229,3 +229,7 @@ bridge hook 照 `useDownloadProxyBridge` 骨架（`register` 监听 → init/des
 ### 2026-12-31 —— sink tab「探测 devin」下线（§2 契约表行 / §4.3 探测表述 / §5）
 
 - 修正点：`/agent_sink/probe_devin` 接口与表头「探测 devin」按钮移除（上游决议：env 域 devin_path 全局入口已担探测可见化，devin 专属接口挂 sink 命名空间错位）；`probeDevin` api 与 `ProbeDevin*` 类型同删。破坏性契约变更，与 Qt 侧同批。详见同目录 [sink-probe-devin-removal-changes](sink-probe-devin-removal-changes.md)。
+
+### 2026-12-31 —— code 分实体格式校验 + 范本引导（§4 表单字段 code 项）
+
+- 修正点：三表单 code 字段接入 `extraRules` 镜像 Qt 收紧后的双正则（事件类型 `EVENT_TYPE_CODE_PATTERN` 小写蛇形分段点分层级 / 规则·sink `ENTITY_CODE_PATTERN` 全大写蛇形），新建态注入（antd 对 disabled 字段仍跑校验，避免存量老 code 卡死编辑保存）；placeholder 换分实体范本引导。详见同目录 [code-format-validation-changes](code-format-validation-changes.md)。

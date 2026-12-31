@@ -3,6 +3,7 @@ import type { Ref } from 'vue';
 import type { CaptureConfigType } from '#/qt/captureConfig';
 import type { CaptureRuleManager } from '../../type';
 import type { Form as FormType } from '@/components/form/types';
+import { ENTITY_CODE_MESSAGE, ENTITY_CODE_PATTERN } from '@apps/configEdit/constants';
 import { METHOD_ENUM } from '@apps/configEdit/enum';
 import { RESPONSE_STATUS_OPTIONS } from '../../config';
 import { useCaptureRuleApi } from '../../hooks/useCaptureRuleApi';
@@ -96,13 +97,17 @@ export const useFormColumns = (ctx: Ctx) => {
   const formColumns = computed<FormType.FormItemOptions[]>(() => [
     {
       required: true,
+      // 编辑态 code 锁定且存量行可能不符新约束，格式校验仅新建生效
+      extraRules: isEdit.value
+        ? []
+        : [{ pattern: ENTITY_CODE_PATTERN, message: ENTITY_CODE_MESSAGE }],
       label: '规则 Code',
       key: 'code',
       inputType: 'input',
       inputProps: {
         disabled: isEdit.value,
         maxlength: 100,
-        placeholder: '稳定身份标识，创建后不可改',
+        placeholder: '如 LOGIN_MATCH_RULE（大写下划线），创建后不可改',
       },
     },
     {

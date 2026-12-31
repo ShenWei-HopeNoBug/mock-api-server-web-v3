@@ -1,6 +1,7 @@
 import { computed } from 'vue';
 import type { Ref } from 'vue';
 import type { Form as FormType } from '@/components/form/types';
+import { EVENT_TYPE_CODE_MESSAGE, EVENT_TYPE_CODE_PATTERN } from '@apps/configEdit/constants';
 
 interface Ctx {
   /** 编辑态：code 只读 */
@@ -15,13 +16,17 @@ export const useFormColumns = (ctx: Ctx) => {
     {
       required: true,
       firstRule: { message: '请输入 code' },
+      // 编辑态 code 锁定且存量行可能不符新约束，格式校验仅新建生效
+      extraRules: isEdit.value
+        ? []
+        : [{ pattern: EVENT_TYPE_CODE_PATTERN, message: EVENT_TYPE_CODE_MESSAGE }],
       label: 'Code',
       key: 'code',
       inputType: 'input',
       inputProps: {
         disabled: isEdit.value,
         maxlength: 100,
-        placeholder: '如 order.paid，注册后不可改',
+        placeholder: '如 session.login（domain.action 小写点分），注册后不可改',
       },
     },
     {

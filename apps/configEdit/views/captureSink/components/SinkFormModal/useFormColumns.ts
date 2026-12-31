@@ -1,6 +1,7 @@
 import { computed } from 'vue';
 import type { Ref } from 'vue';
 import type { Form as FormType } from '@/components/form/types';
+import { ENTITY_CODE_MESSAGE, ENTITY_CODE_PATTERN } from '@apps/configEdit/constants';
 import { SINK_TYPE_ENUM } from '@apps/configEdit/enum';
 
 interface Ctx {
@@ -19,13 +20,17 @@ export const useFormColumns = (ctx: Ctx) => {
     {
       required: true,
       firstRule: { message: '请输入 sink code' },
+      // 编辑态 code 锁定且存量行可能不符新约束，格式校验仅新建生效
+      extraRules: isEdit.value
+        ? []
+        : [{ pattern: ENTITY_CODE_PATTERN, message: ENTITY_CODE_MESSAGE }],
       label: 'Code',
       key: 'code',
       inputType: 'input',
       inputProps: {
         disabled: isEdit.value,
         maxlength: 100,
-        placeholder: 'sink 标识，创建后不可改',
+        placeholder: '如 DEVIN_ACP_INBOX（大写下划线），创建后不可改',
       },
     },
     {

@@ -23,6 +23,7 @@ capture.db 三实体（事件类型/触发规则/投递 sink）GUI 管理面板�
 | [enabled-row-state-changes](v0_1_7/capture/enabled-row-state-changes.md)               | `captureRule` / `captureSink` 两表                                 | 启用/禁用行底色接入：复用 `getEnabledRowClass` + 全局 `qt-row--*` 规则（v0_1_6 机制延伸）                                             | 已实施 |
 | [event-desc-dispatch-changes](v0_1_7/capture/event-desc-dispatch-changes.md)           | `types/qt/captureConfig.d.ts` / `captureEventType` / `captureRule` | `RuleEvent` +`type_description` + 双「描述」label 消歧（类型释义/投递备注）+ tooltip 改取随行值（Qt 侧同批）                          | 已实施 |
 | [sink-probe-devin-removal-changes](v0_1_7/capture/sink-probe-devin-removal-changes.md) | `captureSink` / `useCaptureSinkApi` / `captureConfig.d.ts`         | sink tab「探测 devin」按钮 + `/agent_sink/probe_devin` 协议类型移除（env 域全局入口已担探测可见化，Qt 侧同批）                        | 已实施 |
+| [code-format-validation-changes](v0_1_7/capture/code-format-validation-changes.md)     | `apps/configEdit/constants` / 三表单 `useFormColumns`              | code 分实体格式校验（镜像 Qt 双正则：类型小写点分层级 / 实体全大写蛇形）+ placeholder 范本引导，新建态注入                            | 待实施 |
 
 ### shared/
 

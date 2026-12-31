@@ -16,21 +16,21 @@
 
 channel key：`captureConfig`（`channelObj.captureConfig`）。
 
-| 请求名 | 参数 | 返回 | 用途 |
-|---|---|---|---|
-| `/capture_event_type/list` | 查询平铺 + `page_num`/`page_size` | `{list(含 ref_count), total, page_num, page_size}` | 词表分页主数据 |
-| `/capture_event_type/upsert` | `{code, name, description, enabled}` | `OperationResult` | 词表写 |
-| `/capture_event_type/delete` | `{code}` | `OperationResult` | RESTRICT 错误透出 |
-| `/capture_rule/list` | 查询平铺 + `page_num`/`page_size` | `{list, total, page_num, page_size}` | 规则分页主数据（`event.type_description` 随行） |
-| `/capture_rule/upsert` | `CaptureRule` 全量 dict | `OperationResult` | 规则写（含 inline switch 整行回写） |
-| `/capture_rule/delete` | `{id}` | `OperationResult` | |
-| `/capture_rule/test_match` | `{method, url, status_code}` | `{matched: [rule_id]}` | 试匹配 |
-| `/agent_sink/list` | 查询平铺 + `page_num`/`page_size` | `{list(含 ref_count), total, page_num, page_size}` | sink 分页主数据（行形态） |
-| `/agent_sink/upsert` | `{code, config}` | `OperationResult` | sink 写 |
-| `/agent_sink/delete` | `{code}` | `OperationResult` | |
-| `/agent_sink/probe_devin` | `{devin_path}` | `{path, source}` | devin 路径探测可见化 |
-| `/system/pick_directory` | `{title?, default?}` | `{path}`（null=取消） | workdir 选择 |
-| `/system/pick_file` | `{title?, filter?, default?}` | `{path}`（null=取消） | devin_path 选择（`filter='*.exe'`） |
+| 请求名                       | 参数                                 | 返回                                               | 用途                                            |
+| ---------------------------- | ------------------------------------ | -------------------------------------------------- | ----------------------------------------------- |
+| `/capture_event_type/list`   | 查询平铺 + `page_num`/`page_size`    | `{list(含 ref_count), total, page_num, page_size}` | 词表分页主数据                                  |
+| `/capture_event_type/upsert` | `{code, name, description, enabled}` | `OperationResult`                                  | 词表写                                          |
+| `/capture_event_type/delete` | `{code}`                             | `OperationResult`                                  | RESTRICT 错误透出                               |
+| `/capture_rule/list`         | 查询平铺 + `page_num`/`page_size`    | `{list, total, page_num, page_size}`               | 规则分页主数据（`event.type_description` 随行） |
+| `/capture_rule/upsert`       | `CaptureRule` 全量 dict              | `OperationResult`                                  | 规则写（含 inline switch 整行回写）             |
+| `/capture_rule/delete`       | `{id}`                               | `OperationResult`                                  |                                                 |
+| `/capture_rule/test_match`   | `{method, url, status_code}`         | `{matched: [rule_id]}`                             | 试匹配                                          |
+| `/agent_sink/list`           | 查询平铺 + `page_num`/`page_size`    | `{list(含 ref_count), total, page_num, page_size}` | sink 分页主数据（行形态）                       |
+| `/agent_sink/upsert`         | `{code, config}`                     | `OperationResult`                                  | sink 写                                         |
+| `/agent_sink/delete`         | `{code}`                             | `OperationResult`                                  |                                                 |
+| `/agent_sink/probe_devin`    | `{devin_path}`                       | `{path, source}`                                   | devin 路径探测可见化                            |
+| `/system/pick_directory`     | `{title?, default?}`                 | `{path}`（null=取消）                              | workdir 选择                                    |
+| `/system/pick_file`          | `{title?, filter?, default?}`        | `{path}`（null=取消）                              | devin_path 选择（`filter='*.exe'`）             |
 
 `sink_code`/`event_type` 等筛选需要候选数据源：sink 字典取 `/agent_sink/list` 第一页全量（量级小，下拉候选足够）；词表候选同理取 `/capture_event_type/list` 首页——分页场景下候选以第一页+搜索行已选值为准，实施时若发现截断再补 unpaged 候选请求。
 
@@ -69,13 +69,13 @@ channel key：`captureConfig`（`channelObj.captureConfig`）。
 
 ### 4.1 事件类型 tab（captureEventType）
 
-| 列 | 说明 |
-|---|---|
-| code | 主键，只读标识 |
-| name / description | 展示 |
-| 引用规则数 | `ref_count`（>0 时删除按钮禁用 + tooltip「被 N 条规则引用，先解绑」） |
-| 更新时间 | `updated_at` |
-| 操作 | 编辑 / 删除（Popconfirm） |
+| 列                 | 说明                                                                  |
+| ------------------ | --------------------------------------------------------------------- |
+| code               | 主键，只读标识                                                        |
+| name / description | 展示                                                                  |
+| 引用规则数         | `ref_count`（>0 时删除按钮禁用 + tooltip「被 N 条规则引用，先解绑」） |
+| 更新时间           | `updated_at`                                                          |
+| 操作               | 编辑 / 删除（Popconfirm）                                             |
 
 搜索行：code 模糊 input + name 模糊 input + 启用状态 select（`ENABLED_ENUM` 复用；UI 不开放 enabled 编辑但筛选仍按字段过滤）。
 
@@ -83,16 +83,16 @@ channel key：`captureConfig`（`channelObj.captureConfig`）。
 
 ### 4.2 触发规则 tab（captureRule）
 
-| 列 | 说明 |
-|---|---|
-| 启用 | inline switch（改字段 + **整行 upsert**——DAO 无单字段接口） |
-| id / name | 展示 |
-| url_pattern / method / status | trigger 三谓词，method/status 数组 tag 渲染（空=「任意」） |
-| event_type | code + tooltip 词表 description |
-| sinks | tag 渲染 + join sink 字典标色：停用 sink 灰 tag+tooltip、缺失（FK 理论兜住，防御）红 tag |
-| cooldown | 秒 |
-| 更新时间 | |
-| 操作 | 编辑 / 复制 / 删除（Popconfirm 注明 rule_sink 级联） |
+| 列                            | 说明                                                                                     |
+| ----------------------------- | ---------------------------------------------------------------------------------------- |
+| 启用                          | inline switch（改字段 + **整行 upsert**——DAO 无单字段接口）                              |
+| id / name                     | 展示                                                                                     |
+| url_pattern / method / status | trigger 三谓词，method/status 数组 tag 渲染（空=「任意」）                               |
+| event_type                    | code + tooltip 词表 description                                                          |
+| sinks                         | tag 渲染 + join sink 字典标色：停用 sink 灰 tag+tooltip、缺失（FK 理论兜住，防御）红 tag |
+| cooldown                      | 秒                                                                                       |
+| 更新时间                      |                                                                                          |
+| 操作                          | 编辑 / 复制 / 删除（Popconfirm 注明 rule_sink 级联）                                     |
 
 搜索行：id/name 模糊 + event_type 下拉 + sink 下拉（`sink_code` 精确过滤）+ 启用 select + method select + create 时间范围。
 
@@ -115,14 +115,14 @@ dispatch  sinks 多选（enabled≠0 项；空态同款「前往注册 sink →�
 
 ### 4.3 投递 sink tab（captureSink）
 
-| 列 | 说明 |
-|---|---|
-| 启用 | inline switch（整行 upsert） |
-| code / type | type 当前恒 `devin_cli` |
-| session_id / workdir / devin_path | 长值列内 truncate + tooltip |
-| 引用规则数 | `ref_count`（删除确认文案「被 N 条规则引用，删除后不再投递到本 sink」） |
-| 更新时间 | |
-| 操作 | 编辑 / 删除 / 探测 |
+| 列                                | 说明                                                                    |
+| --------------------------------- | ----------------------------------------------------------------------- |
+| 启用                              | inline switch（整行 upsert）                                            |
+| code / type                       | type 当前恒 `devin_cli`                                                 |
+| session_id / workdir / devin_path | 长值列内 truncate + tooltip                                             |
+| 引用规则数                        | `ref_count`（删除确认文案「被 N 条规则引用，删除后不再投递到本 sink」） |
+| 更新时间                          |                                                                         |
+| 操作                              | 编辑 / 删除 / 探测                                                      |
 
 搜索行：code 模糊 + type select + 启用 select。
 
@@ -156,13 +156,13 @@ bridge hook 照 `useDownloadProxyBridge` 骨架（`register` 监听 → init/des
 
 ## 7. 影响面（本仓）
 
-| 位置 | 改动 |
-|---|---|
-| `apps/configEdit/router/staticRoute.ts` | +`/capture` 嵌套组 |
-| `apps/configEdit/layouts/CaptureLayout/` | 新增 |
-| `apps/configEdit/hooks/useCaptureConfigBridge.ts` | 新增 |
+| 位置                                                                | 改动                                            |
+| ------------------------------------------------------------------- | ----------------------------------------------- |
+| `apps/configEdit/router/staticRoute.ts`                             | +`/capture` 嵌套组                              |
+| `apps/configEdit/layouts/CaptureLayout/`                            | 新增                                            |
+| `apps/configEdit/hooks/useCaptureConfigBridge.ts`                   | 新增                                            |
 | `apps/configEdit/views/{captureEventType,captureRule,captureSink}/` | 新增（各含 index/config/type/hooks/components） |
-| `types/qt/captureConfig.d.ts` | 新增协议类型 |
+| `types/qt/captureConfig.d.ts`                                       | 新增协议类型                                    |
 
 **零影响**：`downloadProxy` 视图与路由；dataManager/apiTester/根入口；`App.vue`/`main.ts`/`components.d.ts`（自动注册）。
 
@@ -221,3 +221,7 @@ bridge hook 照 `useDownloadProxyBridge` 骨架（`register` 监听 → init/des
 - 修正点：RuleFormModal 由自定义 `a-form` 迁到 `BaseForm` 声明式体系（`useFormColumns`，9 字段纯配置+`after` 插槽）——前文「表单统一自定义 a-form 实现 dirty check」修正条目对 RuleFormModal 作废（dirty check 按新决策整体放弃，TypeFormModal/SinkFormModal 是否对齐另行评估）；新增 BaseForm `after` 插槽承载词表/sink 空态「前往注册」入口；`method` checkbox-group 改 `select mode:'multiple'`；
 - `enabled` 出表单：表格 `enabled` 列 switch→纯文本，启停走操作列 `a-popconfirm` 按钮（outputManager 同款）；`enabled` 语义下沉服务端——提交不携带时 INSERT 默认 `false`（新建默认停用）、UPDATE 保留原值（Qt 侧 `upsert_rule` `COALESCE` 实现）；
 - 详见同目录 [rule-form-baseform-changes](rule-form-baseform-changes.md)。
+
+### 2026-12-31 —— `event.type_description` 随行恢复 + 表单 label 消歧（§2 契约表 + §4 表单字段）
+
+- 修正点：规则行 `event` 恢复携带 `type_description`（词表释义，读侧附加，写侧不回传）——与 12-27 作废条形态不同：彼时该键为「回落值」，此次为独立分字段投递、无覆写；词表表单/表格「描述」→「类型释义」，规则表单「事件描述」→「投递备注」，placeholder 明示投递去向；规则列表 `eventTypeTooltip` 改取随行值免候选 join。详见同目录 [event-desc-dispatch-changes](event-desc-dispatch-changes.md)。

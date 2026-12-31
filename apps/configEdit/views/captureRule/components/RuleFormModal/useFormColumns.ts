@@ -160,13 +160,13 @@ export const useFormColumns = (ctx: Ctx) => {
       },
     },
     {
-      label: '事件描述',
+      label: '投递备注',
       key: 'description',
       inputType: 'textarea',
       inputProps: {
         rows: 2,
         maxlength: 500,
-        placeholder: '本规则语境的备注（可选，空即空投递）',
+        placeholder: '本规则语境的补充说明（可选，空即空；类型释义仍随事件投递）',
       },
     },
     {

@@ -35,13 +35,13 @@ export const useFormColumns = (ctx: Ctx) => {
       },
     },
     {
-      label: '描述',
+      label: '类型释义',
       key: 'description',
       inputType: 'textarea',
       inputProps: {
         rows: 3,
         maxlength: 500,
-        placeholder: '该类型事件的规范释义（可选）',
+        placeholder: '该类型事件的规范释义（可选；随事件投递给 agent）',
       },
     },
   ]);

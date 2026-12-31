@@ -211,16 +211,10 @@ const sinkMap = computed<Record<string, CaptureConfigType.AgentSinkRow>>(() => {
   return map;
 });
 
-/** 词表 code → 记录字典（event_type tooltip 用） */
-const eventTypeMap = computed<Record<string, CaptureConfigType.CaptureEventType>>(() => {
-  const map: Record<string, CaptureConfigType.CaptureEventType> = {};
-  eventTypeList.value.forEach(item => {
-    if (item.code) {
-      map[item.code] = item;
-    }
-  });
-  return map;
-});
+/** 事件类型 tooltip：词表释义（随行 type_description，免候选 join） */
+const eventTypeTooltip = (record: CaptureRuleManager.RuleRecord): string => {
+  return record.event?.type_description ?? '';
+};
 
 /** 搜索表单项（event_type/sink_code 下拉为动态数据源，随候选装配） */
 const searchColumns = computed<FormType.FormItemOptions[]>(() => {
@@ -293,12 +287,6 @@ const loadOptions = (): void => {
 /** status 归一为数组（int[] 契约 → 渲染列表；空 = 任意） */
 const statusList = (record: CaptureRuleManager.RuleRecord): number[] => {
   return record.trigger?.response_status ?? [];
-};
-
-/** 事件类型 tooltip：词表释义 */
-const eventTypeTooltip = (record: CaptureRuleManager.RuleRecord): string => {
-  const code = record.event?.type ?? '';
-  return eventTypeMap.value[code]?.description ?? '';
 };
 
 /** sink tag 颜色：缺失红 / 停用灰 / 正常蓝 */

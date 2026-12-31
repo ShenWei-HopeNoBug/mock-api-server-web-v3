@@ -64,7 +64,7 @@ const eventTypeTableColumns: CaptureEventTypeManager.TableColumn[] = [
     width: 200,
   },
   {
-    title: '描述',
+    title: '类型释义',
     dataIndex: 'description',
     key: 'description',
   },

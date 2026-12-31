@@ -82,8 +82,10 @@ export declare namespace CaptureConfigType {
   /** 命中后产出事件的语义封装 */
   interface RuleEvent {
     type?: string;
-    /** 规则级备注：单一来源，空即空 */
+    /** 规则级投递备注：单一来源，空即空 */
     description?: string;
+    /** 词表释义：DAO 读侧附加，写侧不送 */
+    type_description?: string;
   }
 
   /** 投递策略 */

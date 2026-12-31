@@ -52,7 +52,11 @@
             </template>
 
             <template v-else-if="column.key === 'url_pattern'">
-              <span class="code-text">{{ record.trigger?.url_pattern || '-' }}</span>
+              <template v-if="record.trigger?.url_pattern">
+                <span class="code-text">{{ record.trigger.url_pattern }}</span>
+                <CopyIcon :text="record.trigger.url_pattern" :tooltip="true" />
+              </template>
+              <template v-else>-</template>
             </template>
 
             <template v-else-if="column.key === 'method'">
@@ -642,8 +646,6 @@ const onGotoRegister = (target: string): void => {
     .code-text {
       margin-right: 6px;
       word-break: break-all;
-      font-family: monospace;
-      font-size: 12px;
     }
 
     .cell-tag {

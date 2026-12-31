@@ -83,7 +83,7 @@ const eventTypeTableColumns: CaptureEventTypeManager.TableColumn[] = [
   {
     title: '操作',
     key: 'operation',
-    width: 140,
+    width: 160,
     fixed: 'right',
   },
 ];

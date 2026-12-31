@@ -58,10 +58,11 @@
             </template>
 
             <template v-else-if="column.key === 'workdir'">
-              <a-tooltip v-if="text" placement="topLeft" :title="text">
-                <span class="truncate-text">{{ text }}</span>
-              </a-tooltip>
-              <span v-else>-</span>
+              <template v-if="text">
+                <span class="code-text">{{ text }}</span>
+                <CopyIcon :text="text" :tooltip="true" />
+              </template>
+              <template v-else>-</template>
             </template>
 
             <template v-else-if="column.key === 'ref_count'">

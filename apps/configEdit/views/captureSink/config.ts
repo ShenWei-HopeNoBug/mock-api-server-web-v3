@@ -75,7 +75,7 @@ const sinkTableColumns: CaptureSinkManager.TableColumn[] = [
     title: '工作目录',
     dataIndex: 'workdir',
     key: 'workdir',
-    width: 220,
+    width: 260,
   },
   {
     title: '引用规则数',

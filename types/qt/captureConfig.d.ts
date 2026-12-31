@@ -200,21 +200,6 @@ export declare namespace CaptureConfigType {
     code?: string;
   }
 
-  /** 协议：/agent_sink/probe_devin */
-  interface ProbeDevinParams {
-    devin_path?: string;
-  }
-
-  /**
-   * devin 探测结果
-   * path=探测到的绝对路径（null=未探测到）；
-   * source 指示来源：'configured'|'path_env'|'candidate'|null
-   * */
-  interface ProbeDevinResult {
-    path?: string | null;
-    source?: string | null;
-  }
-
   // ---------- /system/* ----------
 
   /** 协议：/system/pick_directory */

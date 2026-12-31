@@ -1,11 +1,9 @@
 <template>
-  <contextHolder />
   <div class="capture-sink">
     <a-card class="header">
       <div class="collapse-row">
         <div class="left-actions">
           <a-button class="btn" type="primary" @click="onAdd">新建 Sink</a-button>
-          <a-button class="btn" :loading="probing" @click="onProbe">探测 devin</a-button>
         </div>
         <a-button class="btn filter-toggle" @click="searchCollapsed = !searchCollapsed">
           <FilterOutlined />
@@ -123,12 +121,8 @@
 </template>
 
 <script lang="ts" setup name="captureSink">
-import { computed, nextTick, reactive, ref, h } from 'vue';
-import { message, Modal } from 'ant-design-vue';
-
-// 4.x 起 Modal.info 等静态方法不消费 ConfigProvider 上下文，
-// 改用 useModal 使弹窗继承 a-config-provider 的 zhCN locale
-const [modal, contextHolder] = Modal.useModal();
+import { computed, nextTick, reactive, ref } from 'vue';
+import { message } from 'ant-design-vue';
 import { DownOutlined, FilterOutlined } from '@ant-design/icons-vue';
 import { cloneDeep, isPlainObject } from 'lodash-es';
 import { generateUUID, getEnabledRowClass } from '@/utils';
@@ -152,7 +146,7 @@ import SinkFormModal from './components/SinkFormModal/index.vue';
 
 const { searchFormItemColRef } = useSearchFormResize();
 
-const { getSinkPage, upsertSink, deleteSink, probeDevin, pickDirectory } = useCaptureSinkApi({
+const { getSinkPage, upsertSink, deleteSink, pickDirectory } = useCaptureSinkApi({
   onReady: () => {
     nextTick(() => {
       onSearchSubmit(initSearchForm);
@@ -183,8 +177,6 @@ const tableHeight = ref<number>(defaultTableHeight);
 const pagination = reactive(cloneDeep(initPagination));
 /** sink 表单提交态 */
 const formLoading = ref<boolean>(false);
-/** devin 环境探测执行中（页级 loading） */
-const probing = ref<boolean>(false);
 
 /** 各操作 loading 状态 */
 const loadingMap = reactive<Record<string, boolean>>({
@@ -386,41 +378,6 @@ const onToggleEnabled = (record: CaptureSinkManager.SinkRecord = {}): void => {
     message.success('已保存，重启抓包后生效');
     fetchData(false);
   });
-};
-
-/** 探测来源文案 */
-const PROBE_SOURCE_LABEL: Record<string, string> = {
-  configured: '配置路径',
-  path_env: 'PATH 环境变量',
-  candidate: '常见安装位',
-};
-
-/** 探测按钮点击：全局环境解析链（agent_dispatch.devin_path → PATH → 安装位），结果 Modal 展示 */
-const onProbe = (): void => {
-  probing.value = true;
-  probeDevin({})
-    .then(res => {
-      const { path = null, source = null } = res || {};
-      if (path) {
-        modal.info({
-          title: '探测结果',
-          centered: true,
-          content: h('div', [
-            h('div', `路径：${path}`),
-            h('div', `来源：${PROBE_SOURCE_LABEL[source ?? ''] ?? source ?? '未知'}`),
-          ]),
-        });
-      } else {
-        modal.warning({
-          title: '探测结果',
-          centered: true,
-          content: '未探测到 devin 可执行文件（PATH 与常见安装位均无）',
-        });
-      }
-    })
-    .finally(() => {
-      probing.value = false;
-    });
 };
 
 /**

@@ -50,15 +50,10 @@ export const useCaptureSinkApi = (options: UseCaptureSinkApiOptions = {}) => {
     params: CaptureConfigType.DeleteSinkParams = {},
   ): Promise<CaptureConfigType.OperationResult> => guardedFetch('/agent_sink/delete', params);
 
-  /** devin 可执行文件探测（与装配同一条 resolve_devin_path 链） */
-  const probeDevin = (
-    params: CaptureConfigType.ProbeDevinParams = {},
-  ): Promise<CaptureConfigType.ProbeDevinResult> => guardedFetch('/agent_sink/probe_devin', params);
-
   /** 目录选择（QFileDialog；path=null 表示取消） */
   const pickDirectory = (
     params: CaptureConfigType.PickDirectoryParams = {},
   ): Promise<CaptureConfigType.PickPathResult> => guardedFetch('/system/pick_directory', params);
 
-  return { isReady, getSinkPage, upsertSink, deleteSink, probeDevin, pickDirectory };
+  return { isReady, getSinkPage, upsertSink, deleteSink, pickDirectory };
 };

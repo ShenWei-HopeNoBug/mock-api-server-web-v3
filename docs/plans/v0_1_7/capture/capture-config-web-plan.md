@@ -225,3 +225,7 @@ bridge hook 照 `useDownloadProxyBridge` 骨架（`register` 监听 → init/des
 ### 2026-12-31 —— `event.type_description` 随行恢复 + 表单 label 消歧（§2 契约表 + §4 表单字段）
 
 - 修正点：规则行 `event` 恢复携带 `type_description`（词表释义，读侧附加，写侧不回传）——与 12-27 作废条形态不同：彼时该键为「回落值」，此次为独立分字段投递、无覆写；词表表单/表格「描述」→「类型释义」，规则表单「事件描述」→「投递备注」，placeholder 明示投递去向；规则列表 `eventTypeTooltip` 改取随行值免候选 join。详见同目录 [event-desc-dispatch-changes](event-desc-dispatch-changes.md)。
+
+### 2026-12-31 —— sink tab「探测 devin」下线（§2 契约表行 / §4.3 探测表述 / §5）
+
+- 修正点：`/agent_sink/probe_devin` 接口与表头「探测 devin」按钮移除（上游决议：env 域 devin_path 全局入口已担探测可见化，devin 专属接口挂 sink 命名空间错位）；`probeDevin` api 与 `ProbeDevin*` 类型同删。破坏性契约变更，与 Qt 侧同批。详见同目录 [sink-probe-devin-removal-changes](sink-probe-devin-removal-changes.md)。
